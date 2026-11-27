@@ -1,0 +1,4186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Four-Column Section Generator</title>
+
+    <meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Block CSS: copied by "Copy CSS". Structure only: each block's colours,
+         text sizes and bold/italic are Tailwind classes in its HTML, which
+         override these defaults because components rank below utilities. -->
+    <style type="text/tailwindcss" id="block-styles">
+
+        @layer components {
+
+            .four-col {
+                @apply w-full px-6 py-16 md:px-12 md:py-24;
+            }
+
+            /* Intro: centred above the columns. Width is measured in
+               characters (60ch is about 600px at this 18px text size). */
+            .four-col-intro {
+                @apply mx-auto mb-12 max-w-[60ch] text-center text-lg md:mb-16;
+            }
+
+            .four-col-intro h2 {
+                @apply text-4xl md:text-5xl font-normal leading-tight tracking-tight;
+            }
+
+            .four-col-intro p {
+                @apply mt-3 text-xl leading-relaxed;
+            }
+
+            /* "Intro alignment: Left": add four-col-intro-left to the section.
+               The intro lines up with the left edge of the cards, and its
+               text stays a readable width. */
+            .four-col-intro-left .four-col-intro {
+                @apply max-w-[460px] text-left md:max-w-[1356px];
+            }
+
+            .four-col-small-2.four-col-intro-left .four-col-intro {
+                @apply max-w-[1356px];
+            }
+
+            .four-col-intro-left .four-col-intro > * {
+                @apply max-w-[60ch];
+            }
+
+            /* Phones: one centred column no wider than the images (460px).
+               From md (768px): two columns. From xl (1280px): four columns. */
+            .four-col-grid {
+                @apply mx-auto grid w-full max-w-[460px] grid-cols-1 gap-12 md:max-w-[1356px] md:grid-cols-2 md:gap-x-8 md:gap-y-12 xl:grid-cols-4 xl:gap-x-6;
+            }
+
+            /* Optional: two columns on phones too */
+            .four-col-small-2 .four-col-grid {
+                @apply max-w-[1356px] grid-cols-2 gap-x-4 gap-y-8 md:gap-x-8 md:gap-y-12 xl:grid-cols-4 xl:gap-x-6;
+            }
+
+            .four-col-card {
+                @apply flex flex-col;
+            }
+
+            .four-col-card img {
+                @apply block h-auto w-full;
+            }
+
+            /* Fixed card text sizes, which suit the narrow columns */
+            .four-col-card h3 {
+                @apply mt-4 text-lg md:text-xl font-normal leading-snug;
+            }
+
+            .four-col-card p {
+                @apply mt-2 text-base leading-normal;
+            }
+
+            /* Column background: coloured cards with padding and rounded corners;
+               the image runs edge to edge across the top. */
+            .four-col-card-bg .four-col-card {
+                @apply overflow-hidden rounded-xl;
+            }
+
+            .four-col-card-bg .four-col-card-body {
+                @apply px-6 pb-6;
+            }
+
+            /* Card icons: shown instead of the image. Size and colour are
+               classes in the HTML. */
+            .four-col-icon {
+                @apply block shrink-0;
+            }
+
+            .four-col-card-bg .four-col-icon {
+                @apply mx-6 mt-6;
+            }
+
+            /* Card borders: add four-col-bordered to the section. The card gets
+               padding, so the image sits inside the border. Thickness, corners,
+               shadow and colours are classes on each card in the HTML. */
+            .four-col-bordered .four-col-card {
+                @apply p-3;
+            }
+
+            .four-col-bordered .four-col-card-body {
+                @apply px-0 pb-0;
+            }
+
+            .four-col-bordered .four-col-icon {
+                @apply m-0;
+            }
+
+            /* Rounded cards: slightly smaller rounded corners on the image */
+            .four-col-bordered .four-col-card.rounded-xl img,
+            .four-col-bordered .four-col-card.rounded-xl .four-col-image {
+                @apply rounded-lg;
+            }
+
+            /* The image sits in a frame, so it can zoom within it on hover. */
+            .four-col-image {
+                @apply block overflow-hidden;
+            }
+
+            .four-col-image img,
+            .four-col-icon {
+                transition: transform 300ms ease-out, filter 300ms ease-out;
+            }
+
+            /* Whole card is a link: the button's clickable area stretches
+               over the card. Hovering anywhere on it (or tabbing to the
+               button) zooms and darkens the image, or enlarges the icon. */
+            .four-col-card:has(.four-col-button) {
+                @apply relative;
+            }
+
+            .four-col-button::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+            }
+
+            .four-col-card:has(.four-col-button:hover) .four-col-image img,
+            .four-col-card:has(.four-col-button:focus-visible) .four-col-image img {
+                transform: scale(1.05);
+                filter: brightness(0.85);
+            }
+
+            .four-col-card:has(.four-col-button:hover) .four-col-icon,
+            .four-col-card:has(.four-col-button:focus-visible) .four-col-icon {
+                transform: scale(1.1);
+            }
+
+            /* Bordered cards also lift slightly. Cards without a shadow
+               get a soft one while lifted. */
+            .four-col-bordered .four-col-card {
+                transition: translate 300ms ease-out, box-shadow 300ms ease-out;
+            }
+
+            .four-col-bordered .four-col-card:has(.four-col-button:hover),
+            .four-col-bordered .four-col-card:has(.four-col-button:focus-visible) {
+                translate: 0 -4px;
+            }
+
+            .four-col-bordered .four-col-card:not([class*="shadow"]):has(.four-col-button:hover),
+            .four-col-bordered .four-col-card:not([class*="shadow"]):has(.four-col-button:focus-visible) {
+                box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.2);
+            }
+
+            /* Reduced motion: keep the darkening and shadow, drop the
+               zoom and lift */
+            @media (prefers-reduced-motion: reduce) {
+                .four-col-card .four-col-image img,
+                .four-col-card .four-col-icon {
+                    transform: none !important;
+                }
+
+                .four-col-bordered .four-col-card {
+                    translate: none !important;
+                }
+            }
+
+            /* Card buttons: the last item in each card. The card body stretches,
+               so buttons line up along the bottom of each row of cards. */
+            .four-col-card-body {
+                @apply flex flex-1 flex-col;
+            }
+
+            .four-col-buttons {
+                @apply mt-auto flex flex-wrap gap-4 pt-6;
+            }
+
+            /* A link styled as a button; its shape and colours are classes in the HTML. */
+            .four-col-button {
+                @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-5 py-2.5 text-sm font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+            }
+
+            /* Optional icon after the button text */
+            .four-col-button-icon {
+                @apply size-4 shrink-0 transition-transform duration-200;
+            }
+
+            /* Arrows nudge in their direction on hover */
+            .four-col-button:hover .four-col-icon-nudge-right {
+                @apply motion-safe:translate-x-0.75;
+            }
+
+            .four-col-button:hover .four-col-icon-nudge-up-right {
+                @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+            }
+
+            /* Edited text stays plain and wraps safely */
+            .four-col-intro h2,
+            .four-col-intro p,
+            .four-col-card h3,
+            .four-col-card p {
+                overflow-wrap: anywhere;
+                white-space: pre-wrap;
+            }
+
+
+            /* Badge: a short label above the H2. Its shape, weight and
+               colours are classes in the HTML. */
+            .four-col-badge {
+                @apply mb-5 inline-block px-3 py-1.5 text-sm font-normal;
+                overflow-wrap: anywhere;
+                white-space: pre-wrap;
+            }
+
+            .four-col .four-col-badge + * {
+                @apply mt-0;
+            }
+
+        }
+
+    </style>
+
+    <!-- Palette swatch colours (editor only) -->
+    <style type="text/tailwindcss" id="palette-swatch-styles"></style>
+
+    <style type="text/tailwindcss" id="editor-styles">
+
+        /* ---------- Home link (back to the list of generators) ---------- */
+
+        .home-link {
+            @apply mb-3 inline-flex items-center gap-1.5 rounded text-sm font-medium text-slate-500 hover:text-slate-900;
+        }
+
+        .home-link:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        /* ---------- Page layout: sidebar + main area ---------- */
+
+        .app-container {
+            @apply min-h-screen bg-slate-100 text-slate-900;
+        }
+
+        .app-layout {
+            @apply grid min-h-screen grid-cols-[20rem_1fr];
+        }
+
+        .app-sidebar {
+            @apply sticky top-0 flex h-screen flex-col gap-8 overflow-y-auto border-r border-slate-200 bg-white px-6 py-6;
+        }
+
+        .app-main {
+            @apply min-w-0 px-8 py-6;
+        }
+
+        /* ---------- Sidebar header ---------- */
+
+        .app-title {
+            @apply text-xl font-bold tracking-tight;
+        }
+
+        .app-description {
+            @apply mt-1 text-sm leading-relaxed text-slate-600;
+        }
+
+        /* ---------- Settings ---------- */
+
+        .controls-heading {
+            @apply mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500;
+        }
+
+        .controls-row {
+            @apply flex flex-col divide-y divide-slate-100;
+        }
+
+        .control-label {
+            @apply flex cursor-pointer items-center justify-between gap-4 py-3 text-sm font-medium text-slate-700;
+        }
+
+        /* Native checkbox restyled as a toggle switch */
+        .toggle-input {
+            @apply relative h-6 w-10 shrink-0 cursor-pointer appearance-none rounded-full bg-slate-300 transition-colors;
+        }
+
+        .toggle-input::before {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background-color: var(--color-white);
+            box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+            transition: transform 150ms ease;
+        }
+
+        .toggle-input:checked {
+            @apply bg-slate-900;
+        }
+
+        .toggle-input:checked::before {
+            transform: translateX(16px);
+        }
+
+        .toggle-input:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 3px;
+        }
+
+        /* Keep switches visible in Windows high-contrast mode */
+        @media (forced-colors: active) {
+            .toggle-input {
+                border: 1px solid CanvasText;
+            }
+            .toggle-input::before {
+                background-color: CanvasText;
+            }
+        }
+
+        /* ---------- Hero colour targets ---------- */
+
+        .colour-target {
+            @apply -mx-2 flex w-[calc(100%+1rem)] cursor-pointer items-center justify-between gap-3 rounded-md px-2 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-50;
+        }
+
+        /* Highlight the target whose palette is open */
+        .colour-target[aria-expanded="true"] {
+            @apply bg-slate-100 text-slate-900;
+        }
+
+        .colour-target:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        .colour-target:disabled {
+            @apply cursor-not-allowed opacity-40 hover:bg-transparent;
+        }
+
+        .colour-target-value {
+            @apply flex items-center gap-2 font-mono text-xs text-slate-500;
+        }
+
+        .colour-chip {
+            @apply h-5 w-5 shrink-0 rounded-md border border-slate-900/15;
+        }
+
+        .colour-target-arrow {
+            @apply h-4 w-4 shrink-0 text-slate-400;
+        }
+
+        /* ---------- Pop-out palette panel ---------- */
+
+        .palette-panel {
+            @apply fixed top-6 z-40 max-h-[calc(100vh-3rem)] overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 shadow-xl;
+            left: calc(20rem + 1rem);
+        }
+
+        .palette-panel[hidden] {
+            display: none;
+        }
+
+        .palette-panel-header {
+            @apply mb-4 flex items-start justify-between gap-6;
+        }
+
+        .palette-panel-title {
+            @apply text-sm font-semibold text-slate-800;
+        }
+
+        .active-colour-description {
+            @apply mt-1 font-mono text-xs text-slate-600;
+        }
+
+        .palette-close {
+            @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900;
+        }
+
+        .palette-close svg {
+            @apply h-4 w-4;
+        }
+
+        .palette-close:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        .palette-section-title {
+            @apply mb-2 mt-5 text-sm font-semibold text-slate-800;
+        }
+
+        .palette-viewport {
+            max-width: 100%;
+            overflow-x: auto;
+            overscroll-behavior-x: contain;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: 6rem repeat(11, 2.25rem);
+            min-width: max-content;
+            gap: 4px;
+            padding: 8px;
+        }
+
+        .palette-column-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 2rem;
+            color: #475569;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .palette-row-heading {
+            display: flex;
+            align-items: center;
+            padding-left: 4px;
+            color: #334155;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .palette-swatch {
+            width: 2.25rem;
+            height: 2.25rem;
+            border: 1px solid rgb(15 23 42 / 15%);
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .palette-swatch:hover {
+            outline: 2px solid #64748b;
+            outline-offset: 1px;
+        }
+
+        .palette-swatch[aria-pressed="true"] {
+            outline: 3px solid #0f172a;
+            outline-offset: 2px;
+            box-shadow: inset 0 0 0 2px white;
+        }
+
+        .palette-swatch:focus-visible {
+            outline: 3px solid #2563eb;
+            outline-offset: 3px;
+        }
+
+        .palette-special-grid {
+            display: grid;
+            grid-template-columns: 6rem repeat(2, 2.25rem);
+            gap: 4px;
+            width: max-content;
+            padding: 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        /* ---------- H1 / H2 text-effect groups ---------- */
+
+        /* Collapsible wrapper */
+        .effects-section {
+            @apply -mt-4 border-t border-slate-200 pt-4;
+        }
+
+        .effects-summary {
+            @apply flex cursor-pointer list-none items-center justify-between rounded-md text-xs font-semibold uppercase tracking-wider text-slate-500 hover:text-slate-800;
+        }
+
+        /* Hide the browser's default triangle */
+        .effects-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .effects-summary:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 4px;
+        }
+
+        .effects-chevron {
+            @apply h-4 w-4 shrink-0 transition-transform;
+        }
+
+        .effects-section[open] .effects-chevron {
+            @apply rotate-180;
+        }
+
+        .effects-section[open] .effects-summary {
+            @apply mb-2 text-slate-800;
+        }
+
+        /* Dim the H2 heading while "Show subheading" is off */
+        .effects-section:has(.effects-group:disabled) .effects-summary {
+            @apply opacity-50;
+        }
+
+        .effects-group {
+            @apply min-w-0 border-0 p-0;
+        }
+
+        .effects-group:disabled {
+            @apply opacity-50;
+        }
+
+        .effects-group:disabled * {
+            cursor: not-allowed;
+        }
+
+        /* Only shown while the H2 group is disabled */
+        .effects-hint {
+            @apply hidden pb-1 text-xs text-slate-500;
+        }
+
+        .effects-group:disabled .effects-hint {
+            @apply block;
+        }
+
+        .spacing-control {
+            @apply flex flex-col gap-2 py-3;
+        }
+
+        .spacing-label-row {
+            @apply flex items-center justify-between gap-3;
+        }
+
+        .spacing-label {
+            @apply text-sm font-medium text-slate-700;
+        }
+
+        .spacing-value {
+            @apply rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-700 tabular-nums;
+        }
+
+        .spacing-slider {
+            @apply w-full cursor-pointer accent-slate-900;
+        }
+
+        .spacing-slider:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 4px;
+        }
+
+        /* ---------- Preview ---------- */
+
+        .preview-toolbar {
+            @apply mb-3 flex items-baseline justify-between gap-4;
+        }
+
+        .preview-label {
+            @apply text-sm font-semibold text-slate-800;
+        }
+
+        .editing-instruction {
+            @apply text-sm text-slate-500;
+        }
+
+        /* Fake browser window around the hero */
+        .browser-frame {
+            @apply overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm;
+        }
+
+        .browser-bar {
+            @apply flex items-center gap-3 border-b border-slate-200 bg-slate-50 px-4 py-2.5;
+        }
+
+        .browser-dots {
+            @apply flex gap-1.5;
+        }
+
+        .browser-dots span {
+            @apply h-3 w-3 rounded-full bg-slate-300;
+        }
+
+        .browser-address {
+            @apply flex-1 rounded-md bg-white px-3 py-1 text-xs text-slate-500 ring-1 ring-slate-200;
+        }
+
+        /* ---------- Editable headings ---------- */
+
+        .four-col [contenteditable="true"] {
+            cursor: text;
+        }
+
+        /* The badge keeps its own corner shape while being edited */
+        .four-col [contenteditable="true"]:not(.four-col-badge) {
+            border-radius: 4px;
+        }
+
+        .four-col [contenteditable="true"]:hover {
+            outline: 2px dashed #94a3b8;
+            outline-offset: 5px;
+        }
+
+        .four-col [contenteditable="true"]:focus {
+            outline: 3px solid #3b82f6;
+            outline-offset: 5px;
+        }
+
+        /* Rows replaced by the H3 link rows (and back) */
+        .colour-target[hidden] {
+            display: none;
+        }
+
+        /* Preview only: hidden intro and extra cards take up no space */
+        .four-col [hidden] {
+            display: none !important;
+        }
+
+        /* ---------- Button controls ---------- */
+
+        .button-options[hidden] {
+            display: none !important;
+        }
+
+        .button-options-label {
+            @apply mt-4 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500;
+        }
+
+        /* Icon picker: one box per icon */
+        .icon-picker {
+            @apply grid grid-cols-6 gap-1 rounded-lg bg-slate-100 p-1;
+        }
+
+        .icon-option {
+            @apply flex h-9 cursor-pointer items-center justify-center rounded-md text-slate-500 hover:text-slate-900;
+        }
+
+        .icon-option svg {
+            @apply size-5;
+        }
+
+        .icon-option-none {
+            @apply text-xs font-medium;
+        }
+
+        .icon-option:has(input:checked) {
+            @apply bg-white text-slate-900 shadow-sm;
+        }
+
+        .icon-option:has(input:focus-visible) {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        /* ---------- Copy buttons ---------- */
+
+        .action-buttons {
+            @apply fixed bottom-5 right-5 z-50 flex gap-3;
+        }
+
+        .action-button {
+            @apply inline-flex min-w-36 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold shadow-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500;
+        }
+
+        .action-button[hidden] {
+            display: none;
+        }
+
+        .action-button svg {
+            @apply h-4 w-4 shrink-0;
+        }
+
+        .action-button svg[hidden] {
+            display: none;
+        }
+
+        .action-primary {
+            @apply bg-slate-900 text-white hover:bg-slate-700;
+        }
+
+        .action-css {
+            @apply bg-blue-600 text-white hover:bg-blue-700;
+        }
+
+        .action-js {
+            @apply bg-violet-600 text-white hover:bg-violet-700;
+        }
+
+        .action-button:active {
+            transform: translateY(1px);
+        }
+
+        /* Shown briefly after a successful copy */
+        .action-success {
+            @apply bg-emerald-600 text-white ring-0 hover:bg-emerald-600;
+        }
+
+        /* ---------- Status and manual-copy fallback ---------- */
+
+        .status-message {
+            @apply mt-4 text-sm text-slate-700;
+        }
+
+        .fallback-container {
+            @apply mt-4;
+        }
+
+        .fallback-label {
+            @apply mb-2 block text-sm font-semibold text-slate-800;
+        }
+
+        .fallback-textarea {
+            @apply min-h-64 w-full rounded-xl border border-slate-300 bg-white p-4 font-mono text-xs leading-relaxed text-slate-800 focus-visible:outline-2 focus-visible:outline-blue-500;
+        }
+
+        .page-bottom-space {
+            @apply h-28;
+        }
+
+        /* ---------- Light / Dark switch ---------- */
+
+        .segmented {
+            @apply grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1;
+        }
+
+        .segmented-option {
+            @apply cursor-pointer rounded-md px-3 py-1.5 text-center text-sm font-medium text-slate-600 hover:text-slate-900;
+        }
+
+        .segmented-option:has(input:checked) {
+            @apply bg-white text-slate-900 shadow-sm;
+        }
+
+        .segmented-option:has(input:focus-visible) {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        .segmented-3 {
+            @apply grid-cols-3;
+        }
+
+        /* Preview only: the card-wide link area would cover the editable
+           text and icons, so it is switched off here. */
+        #section-preview .four-col-button::after {
+            display: none;
+        }
+
+        /* Preview only: show the card hover effect anywhere on the card */
+        #section-preview .four-col-card:has(:not([hidden]) > .four-col-button):hover .four-col-image img {
+            transform: scale(1.05);
+            filter: brightness(0.85);
+        }
+
+        #section-preview .four-col-card:has(:not([hidden]) > .four-col-button):hover .four-col-icon {
+            transform: scale(1.1);
+        }
+
+        #section-preview.four-col-bordered .four-col-card:has(:not([hidden]) > .four-col-button):hover {
+            translate: 0 -4px;
+        }
+
+        #section-preview.four-col-bordered .four-col-card:not([class*="shadow"]):has(:not([hidden]) > .four-col-button):hover {
+            box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.2);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #section-preview .four-col-card .four-col-image img,
+            #section-preview .four-col-card .four-col-icon {
+                transform: none !important;
+            }
+
+            #section-preview.four-col-bordered .four-col-card {
+                translate: none !important;
+            }
+        }
+
+        .segmented-4 {
+            @apply grid-cols-4;
+        }
+
+        /* Card icons in the preview: click one to choose another */
+        .four-col-icon-button {
+            @apply cursor-pointer rounded-md p-0;
+        }
+
+        .four-col-icon-button:hover {
+            outline: 2px dashed #94a3b8;
+            outline-offset: 4px;
+        }
+
+        .four-col-icon-button:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 4px;
+        }
+
+        .icon-panel {
+            @apply fixed z-50 w-64 rounded-xl border border-slate-200 bg-white p-3 shadow-xl;
+        }
+
+        .icon-panel[hidden] {
+            display: none;
+        }
+
+        .icon-panel-title {
+            @apply mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500;
+        }
+
+        .icon-panel-grid {
+            @apply grid grid-cols-4 gap-1;
+        }
+
+        .icon-panel-option {
+            @apply flex h-12 items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900;
+        }
+
+        .icon-panel-option svg {
+            @apply size-7;
+        }
+
+        .icon-panel-option[aria-pressed="true"] {
+            @apply bg-slate-900 text-white hover:bg-slate-900 hover:text-white;
+        }
+
+        .icon-panel-option:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 1px;
+        }
+
+        .size-control {
+            @apply py-3;
+        }
+
+        .size-control:has(input:disabled) {
+            @apply opacity-50;
+        }
+
+        .size-control:has(input:disabled) .segmented-option {
+            cursor: not-allowed;
+        }
+
+        .size-control-label {
+            @apply mb-2 block text-sm font-medium text-slate-700;
+        }
+
+        .text-input {
+            @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800;
+        }
+
+        .text-input:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 1px;
+        }
+
+        .image-options {
+            @apply m-0 min-w-0 border-0 p-0;
+        }
+
+        .image-options:disabled {
+            @apply opacity-50;
+        }
+
+        .image-options:disabled * {
+            cursor: not-allowed;
+        }
+
+        .controls-note {
+            @apply mt-2 text-xs text-slate-500;
+        }
+
+        /* ---------- Paragraph stepper ---------- */
+
+        .stepper {
+            @apply flex items-center gap-1 rounded-lg bg-slate-100 p-1;
+        }
+
+        .stepper-button {
+            @apply inline-flex h-7 w-7 items-center justify-center rounded-md text-base font-semibold text-slate-700 hover:bg-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent;
+        }
+
+        .stepper-button:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        .stepper-value {
+            @apply w-6 text-center font-mono text-sm tabular-nums text-slate-800;
+        }
+
+
+        /* Spacing between the three alt text fields */
+        .alt-label:not(:first-of-type) {
+            @apply mt-3;
+        }
+
+    </style>
+</head>
+
+<body class="app-container">
+
+    <div class="app-layout">
+
+        <!-- Sidebar: app intro and settings -->
+        <aside class="app-sidebar">
+
+            <header>
+                <a class="home-link" href="index.html"><svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>Home</a>
+                <h1 class="app-title">Four-Column Section Generator</h1>
+
+                <p class="app-description">
+                    Create a section with an intro and four image cards.
+                    Edit the text directly and copy your HTML when ready.
+                </p>
+            </header>
+
+            <!-- Light / Dark preset -->
+            <section aria-labelledby="appearance-heading">
+
+                <h2 id="appearance-heading" class="controls-heading">
+                    Appearance
+                </h2>
+
+                <div class="segmented" role="radiogroup" aria-labelledby="appearance-heading">
+
+                    <label class="segmented-option">
+                        <input type="radio" name="appearance" value="light" class="sr-only" checked>
+                        <span>Light</span>
+                    </label>
+
+                    <label class="segmented-option">
+                        <input type="radio" name="appearance" value="dark" class="sr-only">
+                        <span>Dark</span>
+                    </label>
+
+                </div>
+
+                <p class="controls-note">
+                    Choosing Light or Dark resets all the colours.
+                </p>
+
+            </section>
+
+            <!-- Layout -->
+            <section aria-labelledby="controls-heading">
+
+                <h2 id="controls-heading" class="controls-heading">
+                    Section settings
+                </h2>
+
+                <div class="controls-row">
+
+                    <label class="control-label">
+                        <span>Show intro</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="show-intro" checked>
+                    </label>
+
+                    <label class="control-label">
+                        <span>Column background</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="card-background">
+                    </label>
+
+                <div class="size-control">
+
+                    <span id="card-count-label" class="size-control-label">Cards (rows of four)</span>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="card-count-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="card-count" value="4" class="sr-only" checked>
+                            <span>4</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="card-count" value="8" class="sr-only">
+                            <span>8</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="size-control">
+
+                    <span id="small-columns-label" class="size-control-label">Columns on phones</span>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="small-columns-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="small-columns" value="1" class="sr-only" checked>
+                            <span>1</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="small-columns" value="2" class="sr-only">
+                            <span>2</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                </div>
+
+            </section>
+
+            <!-- Text size -->
+            <section aria-labelledby="text-size-heading">
+
+                <h2 id="text-size-heading" class="controls-heading">
+                    Text size
+                </h2>
+
+                <div class="controls-row">
+
+                <div class="size-control">
+
+                    <span id="heading-size-label" class="size-control-label">H2</span>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="heading-size-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="heading-size" value="normal" class="sr-only" checked>
+                            <span>Normal</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="heading-size" value="larger" class="sr-only">
+                            <span>Larger</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="size-control">
+
+                    <span id="intro-size-label" class="size-control-label">Intro text</span>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="intro-size-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="intro-size" value="normal" class="sr-only" checked>
+                            <span>Normal</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="intro-size" value="larger" class="sr-only">
+                            <span>Larger</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="size-control">
+
+                    <span id="intro-align-label" class="size-control-label">Intro alignment</span>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="intro-align-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="intro-align" value="centre" class="sr-only" checked>
+                            <span>Centre</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="intro-align" value="left" class="sr-only">
+                            <span>Left</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                </div>
+
+            </section>
+
+            <!-- Colours: each row opens the palette panel -->
+            <section aria-labelledby="colour-panel-title">
+
+                <h2 id="colour-panel-title" class="controls-heading">
+                    Colours
+                </h2>
+
+                <div class="colour-targets" role="group" aria-label="Choose which colour to change">
+
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="background"
+                        aria-pressed="true"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                    >
+                        <span>Section background</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="white"></span>
+                            <span class="colour-target-name">white</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="heading"
+                        aria-pressed="false"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                    >
+                        <span>H2</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="black"></span>
+                            <span class="colour-target-name">black</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="intro"
+                        aria-pressed="false"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                    >
+                        <span>Intro text</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="black"></span>
+                            <span class="colour-target-name">black</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="cardHeading"
+                        aria-pressed="false"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                    >
+                        <span>H3</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="black"></span>
+                            <span class="colour-target-name">black</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="cardText"
+                        aria-pressed="false"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                    >
+                        <span>Card text</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="black"></span>
+                            <span class="colour-target-name">black</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="cardBackground"
+                        aria-pressed="false"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                    >
+                        <span>Column background</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="slate-100"></span>
+                            <span class="colour-target-name">slate-100</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Badge: collapsible -->
+            <details class="effects-section">
+
+                <summary class="effects-summary">
+                    <span>Badge</span>
+                    <svg class="effects-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+
+            <fieldset class="effects-group">
+
+                <legend class="sr-only">
+                    Badge above the intro H2
+                </legend>
+
+                <div class="controls-row">
+
+                    <label class="control-label">
+                        <span>Show badge</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="show-badge">
+                    </label>
+
+                </div>
+
+                <div id="badge-options" class="button-options" hidden>
+
+                    <p id="badge-shape-label" class="button-options-label">Shape</p>
+
+                    <div class="segmented segmented-3" role="radiogroup" aria-labelledby="badge-shape-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="badge-shape" value="rectangle" class="sr-only">
+                            <span>Rectangle</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="badge-shape" value="rounded" class="sr-only" checked>
+                            <span>Rounded</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="badge-shape" value="pill" class="sr-only">
+                            <span>Pill</span>
+                        </label>
+
+                    </div>
+
+                    <p id="badge-weight-label" class="button-options-label">Text weight</p>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="badge-weight-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="badge-weight" value="bold" class="sr-only" checked>
+                            <span>Bold</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="badge-weight" value="normal" class="sr-only">
+                            <span>Normal</span>
+                        </label>
+
+                    </div>
+
+                    <p class="button-options-label">Badge colours</p>
+
+                    <div class="colour-targets" role="group" aria-label="Choose which badge colour to change">
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="badgeBackground"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Badge background</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="black"></span>
+                                <span class="colour-target-name">black</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="badgeText"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Badge text</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="white"></span>
+                                <span class="colour-target-name">white</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </fieldset>
+
+            </details>
+
+            <!-- H2 effects: collapsible -->
+            <details class="effects-section">
+
+                <summary class="effects-summary">
+                    <span>H2 text effects</span>
+                    <svg class="effects-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+
+            <fieldset class="effects-group" id="h2-effects">
+
+                <legend class="sr-only">H2 text effects</legend>
+
+                <p class="effects-hint">
+                    Turn on “Show intro” to edit these.
+                </p>
+
+                <div class="controls-row">
+
+                <div class="size-control">
+
+                    <span id="h2-weight-label" class="size-control-label">Weight</span>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="h2-weight-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="h2-weight" value="bold" class="sr-only" checked>
+                            <span>Bold</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="h2-weight" value="normal" class="sr-only">
+                            <span>Normal</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="size-control">
+
+                    <span id="h2-style-label" class="size-control-label">Style</span>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="h2-style-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="h2-style" value="normal" class="sr-only" checked>
+                            <span>Normal</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="h2-style" value="italic" class="sr-only">
+                            <span>Italic</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                </div>
+
+            </fieldset>
+
+            </details>
+
+            <!-- H3 effects: collapsible -->
+            <details class="effects-section">
+
+                <summary class="effects-summary">
+                    <span>H3 text effects</span>
+                    <svg class="effects-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+
+            <fieldset class="effects-group">
+
+                <legend class="sr-only">H3 text effects</legend>
+
+                <div class="controls-row">
+
+                    <label class="control-label">
+                        <span>Bold</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="h3-bold" checked>
+                    </label>
+
+                    <label class="control-label">
+                        <span>Italic</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="h3-italic">
+                    </label>
+
+                </div>
+
+            </fieldset>
+
+            </details>
+
+
+            <!-- Image alt text: collapsible -->
+            <details class="effects-section">
+
+                <summary class="effects-summary">
+                    <span>Images</span>
+                    <svg class="effects-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+
+            <fieldset class="effects-group">
+
+                <legend class="sr-only">Alt text for the three images</legend>
+
+                <label class="size-control-label alt-label" for="image-alt-1">Image 1 (bakery) alt text</label>
+
+                <input type="text" id="image-alt-1" class="text-input alt-input" data-index="0" value="placeholder image">
+
+                <label class="size-control-label alt-label" for="image-alt-2">Image 2 (fashion) alt text</label>
+
+                <input type="text" id="image-alt-2" class="text-input alt-input" data-index="1" value="placeholder image">
+
+                <label class="size-control-label alt-label" for="image-alt-3">Image 3 (course) alt text</label>
+
+                <input type="text" id="image-alt-3" class="text-input alt-input" data-index="2" value="placeholder image">
+
+                <label class="size-control-label alt-label" for="image-alt-4">Image 4 (travel) alt text</label>
+
+                <input type="text" id="image-alt-4" class="text-input alt-input" data-index="3" value="placeholder image">
+
+                <p class="controls-note">
+                    Describe what each image shows. Leave empty if purely decorative. Repeated images share their alt text.
+                </p>
+
+            </fieldset>
+
+            </details>
+
+            <!-- Card illustration: collapsible -->
+            <details class="effects-section">
+
+                <summary class="effects-summary">
+                    <span>Card illustration</span>
+                    <svg class="effects-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+
+            <fieldset class="effects-group">
+
+                <legend class="sr-only">
+                    Image or icon at the top of each card
+                </legend>
+
+                <div class="segmented" role="radiogroup" aria-label="Card illustration">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="card-illustration" value="image" class="sr-only" checked>
+                            <span>Image</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="card-illustration" value="icon" class="sr-only">
+                            <span>Icon</span>
+                        </label>
+
+                </div>
+
+                <div id="icon-options" class="button-options" hidden>
+
+                    <p class="controls-note">Click an icon in a card to choose a different one.</p>
+
+                    <p id="icon-style-label" class="button-options-label">Style</p>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="icon-style-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="icon-style" value="outline" class="sr-only" checked>
+                            <span>Outline</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="icon-style" value="solid" class="sr-only">
+                            <span>Solid</span>
+                        </label>
+
+                    </div>
+
+                    <p id="icon-size-label" class="button-options-label">Size</p>
+
+                    <div class="segmented segmented-3" role="radiogroup" aria-labelledby="icon-size-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="icon-size" value="small" class="sr-only">
+                            <span>Small</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="icon-size" value="medium" class="sr-only" checked>
+                            <span>Medium</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="icon-size" value="large" class="sr-only">
+                            <span>Large</span>
+                        </label>
+
+                    </div>
+
+                    <p id="icon-align-label" class="button-options-label">Alignment</p>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="icon-align-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="icon-align" value="centre" class="sr-only" checked>
+                            <span>Centre</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="icon-align" value="left" class="sr-only">
+                            <span>Left</span>
+                        </label>
+
+                    </div>
+
+                    <p class="button-options-label">Icon colour (all cards)</p>
+
+                    <div class="colour-targets" role="group" aria-label="Choose the icon colour">
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="icon"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Icon colour</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="blue-700"></span>
+                                <span class="colour-target-name">blue-700</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </fieldset>
+
+            </details>
+
+            <!-- Card borders: collapsible -->
+            <details class="effects-section">
+
+                <summary class="effects-summary">
+                    <span>Card borders</span>
+                    <svg class="effects-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+
+            <fieldset class="effects-group">
+
+                <legend class="sr-only">
+                    Borders around the cards
+                </legend>
+
+                <div class="controls-row">
+
+                    <label class="control-label">
+                        <span>Show borders</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="card-borders">
+                    </label>
+
+                </div>
+
+                <div id="border-options" class="button-options" hidden>
+
+                    <p id="border-width-label" class="button-options-label">Line thickness</p>
+
+                    <div class="segmented segmented-4" role="radiogroup" aria-labelledby="border-width-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="border-width" value="1" class="sr-only">
+                            <span>1px</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="border-width" value="2" class="sr-only" checked>
+                            <span>2px</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="border-width" value="3" class="sr-only">
+                            <span>3px</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="border-width" value="4" class="sr-only">
+                            <span>4px</span>
+                        </label>
+
+                    </div>
+
+                    <p id="border-corners-label" class="button-options-label">Corners</p>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="border-corners-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="border-corners" value="rounded" class="sr-only" checked>
+                            <span>Rounded</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="border-corners" value="square" class="sr-only">
+                            <span>Square</span>
+                        </label>
+
+                    </div>
+
+                    <p id="card-shadow-label" class="button-options-label">Shadow</p>
+
+                    <div class="segmented segmented-3" role="radiogroup" aria-labelledby="card-shadow-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="card-shadow" value="none" class="sr-only" checked>
+                            <span>None</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="card-shadow" value="soft" class="sr-only">
+                            <span>Soft</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="card-shadow" value="solid" class="sr-only">
+                            <span>Solid</span>
+                        </label>
+
+                    </div>
+
+                    <p class="button-options-label">Border colours</p>
+
+                    <div class="colour-targets" role="group" aria-label="Choose which border colour to change">
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="cardBorder"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Border colour</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="slate-300"></span>
+                                <span class="colour-target-name">slate-300</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="cardShadow"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Shadow colour</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="slate-900"></span>
+                                <span class="colour-target-name">slate-900</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </fieldset>
+
+            </details>
+
+            <!-- Card buttons: collapsible -->
+            <details class="effects-section">
+
+                <summary class="effects-summary">
+                    <span>Card buttons</span>
+                    <svg class="effects-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+
+            <fieldset class="effects-group">
+
+                <legend class="sr-only">
+                    A button at the bottom of each card
+                </legend>
+
+                <div class="controls-row">
+
+                    <label class="control-label">
+                        <span>Show buttons</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="show-button">
+                    </label>
+
+                </div>
+
+                <div id="button-options" class="button-options" hidden>
+
+                    <p id="button-style-label" class="button-options-label">Style</p>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="button-style-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-style" value="solid" class="sr-only" checked>
+                            <span>Solid</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-style" value="outline" class="sr-only">
+                            <span>Outline</span>
+                        </label>
+
+                    </div>
+
+                    <p id="button-shape-label" class="button-options-label">Shape</p>
+
+                    <div class="segmented segmented-3" role="radiogroup" aria-labelledby="button-shape-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-shape" value="rectangle" class="sr-only">
+                            <span>Rectangle</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-shape" value="rounded" class="sr-only" checked>
+                            <span>Rounded</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-shape" value="pill" class="sr-only">
+                            <span>Pill</span>
+                        </label>
+
+                    </div>
+
+                    <div class="controls-row">
+
+                        <label class="control-label">
+                            <span>Show icon</span>
+                            <input type="checkbox" role="switch" class="toggle-input" id="show-button-icon" checked>
+                        </label>
+
+                    </div>
+
+                    <div id="button-icon-options" class="button-options">
+
+                        <p id="button-icon-label" class="button-options-label">Icon</p>
+
+                        <div class="icon-picker" role="radiogroup" aria-labelledby="button-icon-label">
+
+                            <label class="icon-option icon-option-none" title="No icon">
+                                <input type="radio" name="button-icon" value="none" class="sr-only">
+                                <span>None</span>
+                            </label>
+
+                            <label class="icon-option" title="Right arrow">
+                                <input type="radio" name="button-icon" value="arrow-right" class="sr-only" checked>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                                <span class="sr-only">Right arrow</span>
+                            </label>
+
+                            <label class="icon-option" title="Right arrow in a circle">
+                                <input type="radio" name="button-icon" value="arrow-right-circle" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 10.28a.75.75 0 0 0 0-1.06l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H8.25a.75.75 0 0 0 0 1.5h5.69l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3Z"/></svg>
+                                <span class="sr-only">Right arrow in a circle</span>
+                            </label>
+
+                            <label class="icon-option" title="Tick">
+                                <input type="radio" name="button-icon" value="check" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                                <span class="sr-only">Tick</span>
+                            </label>
+
+                            <label class="icon-option" title="Tick in a circle">
+                                <input type="radio" name="button-icon" value="check-circle" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"/></svg>
+                                <span class="sr-only">Tick in a circle</span>
+                            </label>
+
+                            <label class="icon-option" title="Shopping cart">
+                                <input type="radio" name="button-icon" value="shopping-cart" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+                                <span class="sr-only">Shopping cart</span>
+                            </label>
+
+                            <label class="icon-option" title="Envelope">
+                                <input type="radio" name="button-icon" value="envelope" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+                                <span class="sr-only">Envelope</span>
+                            </label>
+
+                            <label class="icon-option" title="Play">
+                                <input type="radio" name="button-icon" value="play" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"/></svg>
+                                <span class="sr-only">Play</span>
+                            </label>
+
+                            <label class="icon-option" title="Phone">
+                                <input type="radio" name="button-icon" value="phone" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+                                <span class="sr-only">Phone</span>
+                            </label>
+
+                            <label class="icon-option" title="Calendar">
+                                <input type="radio" name="button-icon" value="calendar" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
+                                <span class="sr-only">Calendar</span>
+                            </label>
+
+                            <label class="icon-option" title="Download">
+                                <input type="radio" name="button-icon" value="download" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                                <span class="sr-only">Download</span>
+                            </label>
+
+                            <label class="icon-option" title="External link">
+                                <input type="radio" name="button-icon" value="external-link" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                                <span class="sr-only">External link</span>
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <p class="button-options-label">Button colours (all cards)</p>
+
+                    <div class="colour-targets" role="group" aria-label="Choose which button colour to change">
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="buttonBackground"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Button background</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="slate-900"></span>
+                                <span class="colour-target-name">slate-900</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="buttonText"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Button text</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="white"></span>
+                                <span class="colour-target-name">white</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </fieldset>
+
+            </details>
+
+        </aside>
+
+        <!-- Pop-out icon chooser (opened by clicking a card icon) -->
+        <div id="icon-panel" class="icon-panel" role="dialog" aria-labelledby="icon-panel-title" hidden>
+            <p id="icon-panel-title" class="icon-panel-title">Choose an icon</p>
+            <div id="icon-panel-grid" class="icon-panel-grid"></div>
+        </div>
+
+        <!-- Pop-out colour palette (opened from the Colours rows) -->
+        <div
+            id="palette-panel"
+            class="palette-panel"
+            role="dialog"
+            aria-labelledby="palette-panel-title"
+            hidden
+        >
+
+            <div class="palette-panel-header">
+
+                <div>
+                    <h2 id="palette-panel-title" class="palette-panel-title">
+                        Tailwind colour palette
+                    </h2>
+
+                    <p
+                        id="active-colour-description"
+                        class="active-colour-description"
+                        aria-live="polite"
+                    >
+                        Section background: white
+                    </p>
+                </div>
+
+                <button type="button" id="palette-close" class="palette-close" aria-label="Close colour palette">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+
+            </div>
+
+            <div class="palette-viewport" tabindex="0" aria-label="Scrollable Tailwind colour palette">
+
+                <div
+                    id="palette-grid"
+                    class="palette-grid"
+                    role="group"
+                    aria-label="Tailwind colour families and shades"
+                ></div>
+
+            </div>
+
+            <h3 class="palette-section-title">
+                Black and white
+            </h3>
+
+            <div
+                id="palette-special-grid"
+                class="palette-special-grid"
+                role="group"
+                aria-label="Black and white colours"
+            ></div>
+
+        </div>
+
+        <!-- Main area: live preview -->
+        <main class="app-main">
+
+            <section aria-labelledby="preview-heading">
+
+                <div class="preview-toolbar">
+                    <h2 id="preview-heading" class="preview-label">
+                        Live preview
+                    </h2>
+
+                    <p class="editing-instruction">
+                        Click the badge or any heading, paragraph or button to edit the text.
+                    </p>
+                </div>
+
+                <div class="browser-frame">
+
+                    <!-- Decorative browser bar -->
+                    <div class="browser-bar" aria-hidden="true">
+                        <div class="browser-dots"><span></span><span></span><span></span></div>
+                        <div class="browser-address">my-4-col-section.html</div>
+                    </div>
+
+                    <section
+                        id="section-preview"
+                        class="four-col bg-white"
+                    >
+
+                        <!-- Intro -->
+                        <div id="columns-intro" class="four-col-intro">
+
+                            <span
+                                id="section-badge"
+                                class="four-col-badge"
+                                contenteditable="true"
+                                role="textbox"
+                                aria-label="Edit badge text"
+                                aria-multiline="false"
+                                spellcheck="false"
+                                hidden
+                            >10% off all week</span>
+
+                            <h2
+                                id="section-heading"
+                                class="editable"
+                                contenteditable="true"
+                                role="textbox"
+                                aria-label="Edit section heading"
+                                aria-multiline="false"
+                                spellcheck="false"
+                            >Nice section heading</h2>
+
+                            <p
+                                id="section-intro-text"
+                                class="editable"
+                                contenteditable="true"
+                                role="textbox"
+                                aria-label="Edit intro paragraph"
+                                aria-multiline="false"
+                                spellcheck="false"
+                            >Leverage agile frameworks to provide a robust synopsis for high level overviews to foster collaborative thinking.</p>
+
+                        </div>
+
+                        <!-- Three columns -->
+                        <div class="four-col-grid">
+
+                            <!-- Card 1 -->
+                            <article class="four-col-card" data-image-index="0">
+
+                                <button type="button" class="four-col-icon size-14 text-blue-700 four-col-icon-button" data-card-icon="0" aria-label="Change the icon for card 1" hidden><svg class="size-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg></button>
+
+                                <img
+                                    src="https://lunevedy.com/v2/assets/img/460x280-bakery.png"
+                                    data-file="460x280-bakery.png"
+                                    alt="placeholder image"
+                                    width="460"
+                                    height="280"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+
+                                <div class="four-col-card-body">
+
+                                    <h3><span
+                                        class="editable heading-text"
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit card 1 heading"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Lunevedy Cafe Bakery</span></h3>
+
+                                    <p
+                                        class="editable"
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit card 1 text"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Our friendly baristas are waiting to pour your favourite beverage. We use only expertly selected coffee beans and tea leaves.</p>
+
+                                    <div class="four-col-buttons" hidden>
+                                        <a href="#" class="four-col-button" data-card-button><span
+                                            data-button-text
+                                            contenteditable="true"
+                                            role="textbox"
+                                            aria-label="Edit card 1 button text"
+                                            aria-multiline="false"
+                                            spellcheck="false"
+                                        >Learn more</span></a>
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                            <!-- Card 2 -->
+                            <article class="four-col-card" data-image-index="1">
+
+                                <button type="button" class="four-col-icon size-14 text-blue-700 four-col-icon-button" data-card-icon="1" aria-label="Change the icon for card 2" hidden><svg class="size-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg></button>
+
+                                <img
+                                    src="https://lunevedy.com/v2/assets/img/460x280-fashion-yellow.png"
+                                    data-file="460x280-fashion-yellow.png"
+                                    alt="placeholder image"
+                                    width="460"
+                                    height="280"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+
+                                <div class="four-col-card-body">
+
+                                    <h3><span
+                                        class="editable heading-text"
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit card 2 heading"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Lunevedy Fashion Store</span></h3>
+
+                                    <p
+                                        class="editable"
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit card 2 text"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Level up your look with our ever-changing selection of on-trend brands. We ship to almost everywhere in the world.</p>
+
+                                    <div class="four-col-buttons" hidden>
+                                        <a href="#" class="four-col-button" data-card-button><span
+                                            data-button-text
+                                            contenteditable="true"
+                                            role="textbox"
+                                            aria-label="Edit card 2 button text"
+                                            aria-multiline="false"
+                                            spellcheck="false"
+                                        >Learn more</span></a>
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                            <!-- Card 3 -->
+                            <article class="four-col-card" data-image-index="2">
+
+                                <button type="button" class="four-col-icon size-14 text-blue-700 four-col-icon-button" data-card-icon="2" aria-label="Change the icon for card 3" hidden><svg class="size-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg></button>
+
+                                <img
+                                    src="https://lunevedy.com/v2/assets/img/460x280-student.png"
+                                    data-file="460x280-student.png"
+                                    alt="placeholder image"
+                                    width="460"
+                                    height="280"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+
+                                <div class="four-col-card-body">
+
+                                    <h3><span
+                                        class="editable heading-text"
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit card 3 heading"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Learn JavaScript today</span></h3>
+
+                                    <p
+                                        class="editable"
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit card 3 text"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Supercharge your web design career with the <i>Lunevedy: JavaScript for Beginners</i> training course.</p>
+
+                                    <div class="four-col-buttons" hidden>
+                                        <a href="#" class="four-col-button" data-card-button><span
+                                            data-button-text
+                                            contenteditable="true"
+                                            role="textbox"
+                                            aria-label="Edit card 3 button text"
+                                            aria-multiline="false"
+                                            spellcheck="false"
+                                        >Learn more</span></a>
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                            <!-- Card 4 -->
+                            <article class="four-col-card" data-image-index="3">
+
+                                <button type="button" class="four-col-icon size-14 text-blue-700 four-col-icon-button" data-card-icon="3" aria-label="Change the icon for card 4" hidden><svg class="size-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/></svg></button>
+
+                                <img
+                                    src="https://lunevedy.com/v2/assets/img/460x280-lisbon.jpg"
+                                    data-file="460x280-lisbon.jpg"
+                                    alt="placeholder image"
+                                    width="460"
+                                    height="280"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+
+                                <div class="four-col-card-body">
+
+                                    <h3><span
+                                        class="editable heading-text"
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit card 4 heading"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Lunevedy Travel</span></h3>
+
+                                    <p
+                                        class="editable"
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit card 4 text"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Portugal's hilly, coastal capital city. Enjoy the pastel-coloured buildings, the cobbled streets, and the custard tarts.</p>
+
+                                    <div class="four-col-buttons" hidden>
+                                        <a href="#" class="four-col-button" data-card-button><span
+                                            data-button-text
+                                            contenteditable="true"
+                                            role="textbox"
+                                            aria-label="Edit card 4 button text"
+                                            aria-multiline="false"
+                                            spellcheck="false"
+                                        >Learn more</span></a>
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                            <!-- Card 5 -->
+                            <article class="four-col-card" data-image-index="0" hidden>
+
+                                <button type="button" class="four-col-icon size-14 text-blue-700 four-col-icon-button" data-card-icon="4" aria-label="Change the icon for card 5" hidden><svg class="size-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg></button>
+
+                                <img
+                                    src="https://lunevedy.com/v2/assets/img/460x280-bakery.png"
+                                    data-file="460x280-bakery.png"
+                                    alt="placeholder image"
+                                    width="460"
+                                    height="280"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+
+                                <div class="four-col-card-body">
+
+                                    <h3><span
+                                        class="editable heading-text"
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit card 5 heading"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Lunevedy Cafe Bakery</span></h3>
+
+                                    <p
+                                        class="editable"
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit card 5 text"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Our friendly baristas are waiting to pour your favourite beverage. We use only expertly selected coffee beans and tea leaves.</p>
+
+                                    <div class="four-col-buttons" hidden>
+                                        <a href="#" class="four-col-button" data-card-button><span
+                                            data-button-text
+                                            contenteditable="true"
+                                            role="textbox"
+                                            aria-label="Edit card 5 button text"
+                                            aria-multiline="false"
+                                            spellcheck="false"
+                                        >Learn more</span></a>
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                            <!-- Card 6 -->
+                            <article class="four-col-card" data-image-index="1" hidden>
+
+                                <button type="button" class="four-col-icon size-14 text-blue-700 four-col-icon-button" data-card-icon="5" aria-label="Change the icon for card 6" hidden><svg class="size-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"/></svg></button>
+
+                                <img
+                                    src="https://lunevedy.com/v2/assets/img/460x280-fashion-yellow.png"
+                                    data-file="460x280-fashion-yellow.png"
+                                    alt="placeholder image"
+                                    width="460"
+                                    height="280"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+
+                                <div class="four-col-card-body">
+
+                                    <h3><span
+                                        class="editable heading-text"
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit card 6 heading"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Lunevedy Fashion Store</span></h3>
+
+                                    <p
+                                        class="editable"
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit card 6 text"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Level up your look with our ever-changing selection of on-trend brands. We ship to almost everywhere in the world.</p>
+
+                                    <div class="four-col-buttons" hidden>
+                                        <a href="#" class="four-col-button" data-card-button><span
+                                            data-button-text
+                                            contenteditable="true"
+                                            role="textbox"
+                                            aria-label="Edit card 6 button text"
+                                            aria-multiline="false"
+                                            spellcheck="false"
+                                        >Learn more</span></a>
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                            <!-- Card 7 -->
+                            <article class="four-col-card" data-image-index="2" hidden>
+
+                                <button type="button" class="four-col-icon size-14 text-blue-700 four-col-icon-button" data-card-icon="6" aria-label="Change the icon for card 7" hidden><svg class="size-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg></button>
+
+                                <img
+                                    src="https://lunevedy.com/v2/assets/img/460x280-student.png"
+                                    data-file="460x280-student.png"
+                                    alt="placeholder image"
+                                    width="460"
+                                    height="280"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+
+                                <div class="four-col-card-body">
+
+                                    <h3><span
+                                        class="editable heading-text"
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit card 7 heading"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Learn JavaScript today</span></h3>
+
+                                    <p
+                                        class="editable"
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit card 7 text"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Supercharge your web design career with the <i>Lunevedy: JavaScript for Beginners</i> training course.</p>
+
+                                    <div class="four-col-buttons" hidden>
+                                        <a href="#" class="four-col-button" data-card-button><span
+                                            data-button-text
+                                            contenteditable="true"
+                                            role="textbox"
+                                            aria-label="Edit card 7 button text"
+                                            aria-multiline="false"
+                                            spellcheck="false"
+                                        >Learn more</span></a>
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                            <!-- Card 8 -->
+                            <article class="four-col-card" data-image-index="3" hidden>
+
+                                <button type="button" class="four-col-icon size-14 text-blue-700 four-col-icon-button" data-card-icon="7" aria-label="Change the icon for card 8" hidden><svg class="size-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></button>
+
+                                <img
+                                    src="https://lunevedy.com/v2/assets/img/460x280-lisbon.jpg"
+                                    data-file="460x280-lisbon.jpg"
+                                    alt="placeholder image"
+                                    width="460"
+                                    height="280"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+
+                                <div class="four-col-card-body">
+
+                                    <h3><span
+                                        class="editable heading-text"
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit card 8 heading"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Lunevedy Travel</span></h3>
+
+                                    <p
+                                        class="editable"
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit card 8 text"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Portugal's hilly, coastal capital city. Enjoy the pastel-coloured buildings, the cobbled streets, and the custard tarts.</p>
+
+                                    <div class="four-col-buttons" hidden>
+                                        <a href="#" class="four-col-button" data-card-button><span
+                                            data-button-text
+                                            contenteditable="true"
+                                            role="textbox"
+                                            aria-label="Edit card 8 button text"
+                                            aria-multiline="false"
+                                            spellcheck="false"
+                                        >Learn more</span></a>
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+            <!-- Accessible copy status -->
+            <p
+                id="copy-status"
+                class="status-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+            <!-- Manual copying fallback -->
+            <section
+                id="fallback-container"
+                class="fallback-container"
+                hidden
+                aria-labelledby="fallback-heading"
+            >
+
+                <label
+                    id="fallback-heading"
+                    class="fallback-label"
+                    for="fallback-html"
+                >
+                    Your generated HTML – select and copy manually
+                </label>
+
+                <textarea
+                    id="fallback-html"
+                    class="fallback-textarea"
+                    readonly
+                    spellcheck="false"
+                ></textarea>
+
+            </section>
+
+            <div class="page-bottom-space"></div>
+
+        </main>
+
+    </div>
+
+    <!-- Fixed copy buttons -->
+    <div class="action-buttons">
+
+        <button type="button" id="copy-css-button" class="action-button action-css">
+            <svg class="idle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>
+            <svg class="done-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M20 6 9 17l-5-5"/></svg>
+            <span class="button-label">Copy CSS</span>
+        </button>
+
+        <button type="button" id="copy-html-button" class="action-button action-primary">
+            <svg class="idle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
+            <svg class="done-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M20 6 9 17l-5-5"/></svg>
+            <span class="button-label">Copy HTML</span>
+        </button>
+
+    </div>
+
+
+    <script>
+
+        // -----------------------------------------
+        // 1. Find the page elements
+        // -----------------------------------------
+
+        const sectionPreview = document.getElementById("section-preview");
+
+        const columnsIntro = document.getElementById("columns-intro");
+
+        const sectionHeading = document.getElementById("section-heading");
+
+        const sectionBadge = document.getElementById("section-badge");
+
+        const showBadge = document.getElementById("show-badge");
+
+        const badgeOptions = document.getElementById("badge-options");
+
+        const sectionIntroText = document.getElementById("section-intro-text");
+
+        const columnCards = document.querySelectorAll(".four-col-card");
+
+        const editableElements = sectionPreview.querySelectorAll('[contenteditable="true"]');
+
+        const appearanceOptions = document.querySelectorAll('input[name="appearance"]');
+
+        const showIntro = document.getElementById("show-intro");
+
+        const cardBackground = document.getElementById("card-background");
+
+        const cardBorders = document.getElementById("card-borders");
+
+        const borderOptions = document.getElementById("border-options");
+
+
+
+        // Every sidebar radio group except Light/Dark: sizes, card count, H2 weight and style.
+        const optionRadios = document.querySelectorAll('.app-sidebar input[type="radio"]:not([name="appearance"])');
+
+        // The button in each card (cards hidden by the card count keep theirs).
+        const cardButtonLinks = sectionPreview.querySelectorAll("[data-card-button]");
+
+        const showButton = document.getElementById("show-button");
+
+        const buttonOptions = document.getElementById("button-options");
+
+        const showButtonIcon = document.getElementById("show-button-icon");
+
+        const buttonIconOptions = document.getElementById("button-icon-options");
+
+        // Tailwind shades, lightest first (used for the hover colour).
+        const shadeOrder = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
+
+        // Button icons from Heroicons (MIT licence, heroicons.com).
+        // Each icon follows the button's text colour.
+        const buttonIcons = {
+            "arrow-right": {
+                label: "Right arrow",
+                nudge: "right",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3\"/>"
+            },
+            "arrow-right-circle": {
+                label: "Right arrow in a circle",
+                nudge: "right",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 10.28a.75.75 0 0 0 0-1.06l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H8.25a.75.75 0 0 0 0 1.5h5.69l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3Z\"/>"
+            },
+            "check": {
+                label: "Tick",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m4.5 12.75 6 6 9-13.5\"/>"
+            },
+            "check-circle": {
+                label: "Tick in a circle",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z\"/>"
+            },
+            "shopping-cart": {
+                label: "Shopping cart",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z\"/>"
+            },
+            "envelope": {
+                label: "Envelope",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75\"/>"
+            },
+            "play": {
+                label: "Play",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z\"/>"
+            },
+            "phone": {
+                label: "Phone",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z\"/>"
+            },
+            "calendar": {
+                label: "Calendar",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5\"/>"
+            },
+            "download": {
+                label: "Download",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3\"/>"
+            },
+            "external-link": {
+                label: "External link",
+                nudge: "up-right",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25\"/>"
+            }
+        };
+
+        const h2Effects = document.getElementById("h2-effects");
+
+        const h3Bold = document.getElementById("h3-bold");
+
+        const h3Italic = document.getElementById("h3-italic");
+
+        const altInputs = document.querySelectorAll(".alt-input");
+
+        const iconOptions = document.getElementById("icon-options");
+
+        const cardIconButtons = document.querySelectorAll("[data-card-icon]");
+
+        const iconPanel = document.getElementById("icon-panel");
+
+        const iconPanelGrid = document.getElementById("icon-panel-grid");
+
+        // The card whose icon the chooser is changing.
+        let iconPanelCard = null;
+
+        // Card icons from Heroicons (MIT licence, heroicons.com), in
+        // outline and solid styles. Each follows the icon colour.
+        const cardIcons = {
+            "user-group": {
+                label: "People",
+                outline: "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z\"/>",
+                solid: "<path fill-rule=\"evenodd\" d=\"M8.25 6.75a3.75 3.75 0 1 1 7.5 0 3.75 3.75 0 0 1-7.5 0ZM15.75 9.75a3 3 0 1 1 6 0 3 3 0 0 1-6 0ZM2.25 9.75a3 3 0 1 1 6 0 3 3 0 0 1-6 0ZM6.31 15.117A6.745 6.745 0 0 1 12 12a6.745 6.745 0 0 1 6.709 7.498.75.75 0 0 1-.372.568A12.696 12.696 0 0 1 12 21.75c-2.305 0-4.47-.612-6.337-1.684a.75.75 0 0 1-.372-.568 6.787 6.787 0 0 1 1.019-4.38Z\" clip-rule=\"evenodd\"/>  <path d=\"M5.082 14.254a8.287 8.287 0 0 0-1.308 5.135 9.687 9.687 0 0 1-1.764-.44l-.115-.04a.563.563 0 0 1-.373-.487l-.01-.121a3.75 3.75 0 0 1 3.57-4.047ZM20.226 19.389a8.287 8.287 0 0 0-1.308-5.135 3.75 3.75 0 0 1 3.57 4.047l-.01.121a.563.563 0 0 1-.373.486l-.115.04c-.567.2-1.156.349-1.764.441Z\"/>"
+            },
+            "chat-bubble-left-right": {
+                label: "Chat bubbles",
+                outline: "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155\"/>",
+                solid: "<path d=\"M4.913 2.658c2.075-.27 4.19-.408 6.337-.408 2.147 0 4.262.139 6.337.408 1.922.25 3.291 1.861 3.405 3.727a4.403 4.403 0 0 0-1.032-.211 50.89 50.89 0 0 0-8.42 0c-2.358.196-4.04 2.19-4.04 4.434v4.286a4.47 4.47 0 0 0 2.433 3.984L7.28 21.53A.75.75 0 0 1 6 21v-4.03a48.527 48.527 0 0 1-1.087-.128C2.905 16.58 1.5 14.833 1.5 12.862V6.638c0-1.97 1.405-3.718 3.413-3.979Z\"/>  <path d=\"M15.75 7.5c-1.376 0-2.739.057-4.086.169C10.124 7.797 9 9.103 9 10.609v4.285c0 1.507 1.128 2.814 2.67 2.94 1.243.102 2.5.157 3.768.165l2.782 2.781a.75.75 0 0 0 1.28-.53v-2.39l.33-.026c1.542-.125 2.67-1.433 2.67-2.94v-4.286c0-1.505-1.125-2.811-2.664-2.94A49.392 49.392 0 0 0 15.75 7.5Z\"/>"
+            },
+            "light-bulb": {
+                label: "Light bulb",
+                outline: "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18\"/>",
+                solid: "<path d=\"M12 .75a8.25 8.25 0 0 0-4.135 15.39c.686.398 1.115 1.008 1.134 1.623a.75.75 0 0 0 .577.706c.352.083.71.148 1.074.195.323.041.6-.218.6-.544v-4.661a6.714 6.714 0 0 1-.937-.171.75.75 0 1 1 .374-1.453 5.261 5.261 0 0 0 2.626 0 .75.75 0 1 1 .374 1.452 6.712 6.712 0 0 1-.937.172v4.66c0 .327.277.586.6.545.364-.047.722-.112 1.074-.195a.75.75 0 0 0 .577-.706c.02-.615.448-1.225 1.134-1.623A8.25 8.25 0 0 0 12 .75Z\"/>  <path fill-rule=\"evenodd\" d=\"M9.013 19.9a.75.75 0 0 1 .877-.597 11.319 11.319 0 0 0 4.22 0 .75.75 0 1 1 .28 1.473 12.819 12.819 0 0 1-4.78 0 .75.75 0 0 1-.597-.876ZM9.754 22.344a.75.75 0 0 1 .824-.668 13.682 13.682 0 0 0 2.844 0 .75.75 0 1 1 .156 1.492 15.156 15.156 0 0 1-3.156 0 .75.75 0 0 1-.668-.824Z\" clip-rule=\"evenodd\"/>"
+            },
+            "rocket-launch": {
+                label: "Rocket",
+                outline: "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z\"/>",
+                solid: "<path fill-rule=\"evenodd\" d=\"M9.315 7.584C12.195 3.883 16.695 1.5 21.75 1.5a.75.75 0 0 1 .75.75c0 5.056-2.383 9.555-6.084 12.436A6.75 6.75 0 0 1 9.75 22.5a.75.75 0 0 1-.75-.75v-4.131A15.838 15.838 0 0 1 6.382 15H2.25a.75.75 0 0 1-.75-.75 6.75 6.75 0 0 1 7.815-6.666ZM15 6.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5Z\" clip-rule=\"evenodd\"/>  <path d=\"M5.26 17.242a.75.75 0 1 0-.897-1.203 5.243 5.243 0 0 0-2.05 5.022.75.75 0 0 0 .625.627 5.243 5.243 0 0 0 5.022-2.051.75.75 0 1 0-1.202-.897 3.744 3.744 0 0 1-3.008 1.51c0-1.23.592-2.323 1.51-3.008Z\"/>"
+            },
+            "shield-check": {
+                label: "Shield with tick",
+                outline: "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z\"/>",
+                solid: "<path fill-rule=\"evenodd\" d=\"M12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z\" clip-rule=\"evenodd\"/>"
+            },
+            "star": {
+                label: "Star",
+                outline: "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z\"/>",
+                solid: "<path fill-rule=\"evenodd\" d=\"M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z\" clip-rule=\"evenodd\"/>"
+            },
+            "heart": {
+                label: "Heart",
+                outline: "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z\"/>",
+                solid: "<path d=\"m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z\"/>"
+            },
+            "clock": {
+                label: "Clock",
+                outline: "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z\"/>",
+                solid: "<path fill-rule=\"evenodd\" d=\"M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z\" clip-rule=\"evenodd\"/>"
+            },
+            "map-pin": {
+                label: "Map pin",
+                outline: "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z\"/>  <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z\"/>",
+                solid: "<path fill-rule=\"evenodd\" d=\"m11.54 22.351.07.04.028.016a.76.76 0 0 0 .723 0l.028-.015.071-.041a16.975 16.975 0 0 0 1.144-.742 19.58 19.58 0 0 0 2.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 0 0-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 0 0 2.682 2.282 16.975 16.975 0 0 0 1.145.742ZM12 13.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z\" clip-rule=\"evenodd\"/>"
+            },
+            "phone": {
+                label: "Phone",
+                outline: "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z\"/>",
+                solid: "<path fill-rule=\"evenodd\" d=\"M1.5 4.5a3 3 0 0 1 3-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 0 1-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 0 0 6.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 0 1 1.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 0 1-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5Z\" clip-rule=\"evenodd\"/>"
+            },
+            "envelope": {
+                label: "Envelope",
+                outline: "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75\"/>",
+                solid: "<path d=\"M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z\"/>  <path d=\"M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z\"/>"
+            },
+            "shopping-bag": {
+                label: "Shopping bag",
+                outline: "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z\"/>",
+                solid: "<path fill-rule=\"evenodd\" d=\"M7.5 6v.75H5.513c-.96 0-1.764.724-1.865 1.679l-1.263 12A1.875 1.875 0 0 0 4.25 22.5h15.5a1.875 1.875 0 0 0 1.865-2.071l-1.263-12a1.875 1.875 0 0 0-1.865-1.679H16.5V6a4.5 4.5 0 1 0-9 0ZM12 3a3 3 0 0 0-3 3v.75h6V6a3 3 0 0 0-3-3Zm-3 8.25a3 3 0 1 0 6 0v-.75a.75.75 0 0 1 1.5 0v.75a4.5 4.5 0 1 1-9 0v-.75a.75.75 0 0 1 1.5 0v.75Z\" clip-rule=\"evenodd\"/>"
+            },
+            "globe-europe-africa": {
+                label: "Globe",
+                outline: "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m20.893 13.393-1.135-1.135a2.252 2.252 0 0 1-.421-.585l-1.08-2.16a.414.414 0 0 0-.663-.107.827.827 0 0 1-.812.21l-1.273-.363a.89.89 0 0 0-.738 1.595l.587.39c.59.395.674 1.23.172 1.732l-.2.2c-.212.212-.33.498-.33.796v.41c0 .409-.11.809-.32 1.158l-1.315 2.191a2.11 2.11 0 0 1-1.81 1.025 1.055 1.055 0 0 1-1.055-1.055v-1.172c0-.92-.56-1.747-1.414-2.089l-.655-.261a2.25 2.25 0 0 1-1.383-2.46l.007-.042a2.25 2.25 0 0 1 .29-.787l.09-.15a2.25 2.25 0 0 1 2.37-1.048l1.178.236a1.125 1.125 0 0 0 1.302-.795l.208-.73a1.125 1.125 0 0 0-.578-1.315l-.665-.332-.091.091a2.25 2.25 0 0 1-1.591.659h-.18c-.249 0-.487.1-.662.274a.931.931 0 0 1-1.458-1.137l1.411-2.353a2.25 2.25 0 0 0 .286-.76m11.928 9.869A9 9 0 0 0 8.965 3.525m11.928 9.868A9 9 0 1 1 8.965 3.525\"/>",
+                solid: "<path fill-rule=\"evenodd\" d=\"M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM8.547 4.505a8.25 8.25 0 1 0 11.672 8.214l-.46-.46a2.252 2.252 0 0 1-.422-.586l-1.08-2.16a.414.414 0 0 0-.663-.107.827.827 0 0 1-.812.21l-1.273-.363a.89.89 0 0 0-.738 1.595l.587.39c.59.395.674 1.23.172 1.732l-.2.2c-.211.212-.33.498-.33.796v.41c0 .409-.11.809-.32 1.158l-1.315 2.191a2.11 2.11 0 0 1-1.81 1.025 1.055 1.055 0 0 1-1.055-1.055v-1.172c0-.92-.56-1.747-1.414-2.089l-.654-.261a2.25 2.25 0 0 1-1.384-2.46l.007-.042a2.25 2.25 0 0 1 .29-.787l.09-.15a2.25 2.25 0 0 1 2.37-1.048l1.178.236a1.125 1.125 0 0 0 1.302-.795l.208-.73a1.125 1.125 0 0 0-.578-1.315l-.665-.332-.091.091a2.25 2.25 0 0 1-1.591.659h-.18c-.249 0-.487.1-.662.274a.931.931 0 0 1-1.458-1.137l1.279-2.132Z\" clip-rule=\"evenodd\"/>"
+            },
+            "academic-cap": {
+                label: "Graduation cap",
+                outline: "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5\"/>",
+                solid: "<path d=\"M11.7 2.805a.75.75 0 0 1 .6 0A60.65 60.65 0 0 1 22.83 8.72a.75.75 0 0 1-.231 1.337 49.948 49.948 0 0 0-9.902 3.912l-.003.002c-.114.06-.227.119-.34.18a.75.75 0 0 1-.707 0A50.88 50.88 0 0 0 7.5 12.173v-.224c0-.131.067-.248.172-.311a54.615 54.615 0 0 1 4.653-2.52.75.75 0 0 0-.65-1.352 56.123 56.123 0 0 0-4.78 2.589 1.858 1.858 0 0 0-.859 1.228 49.803 49.803 0 0 0-4.634-1.527.75.75 0 0 1-.231-1.337A60.653 60.653 0 0 1 11.7 2.805Z\"/>  <path d=\"M13.06 15.473a48.45 48.45 0 0 1 7.666-3.282c.134 1.414.22 2.843.255 4.284a.75.75 0 0 1-.46.711 47.87 47.87 0 0 0-8.105 4.342.75.75 0 0 1-.832 0 47.87 47.87 0 0 0-8.104-4.342.75.75 0 0 1-.461-.71c.035-1.442.121-2.87.255-4.286.921.304 1.83.634 2.726.99v1.27a1.5 1.5 0 0 0-.14 2.508c-.09.38-.222.753-.397 1.11.452.213.901.434 1.346.66a6.727 6.727 0 0 0 .551-1.607 1.5 1.5 0 0 0 .14-2.67v-.645a48.549 48.549 0 0 1 3.44 1.667 2.25 2.25 0 0 0 2.12 0Z\"/>  <path d=\"M4.462 19.462c.42-.419.753-.89 1-1.395.453.214.902.435 1.347.662a6.742 6.742 0 0 1-1.286 1.794.75.75 0 0 1-1.06-1.06Z\"/>"
+            },
+            "truck": {
+                label: "Delivery truck",
+                outline: "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12\"/>",
+                solid: "<path d=\"M3.375 4.5C2.339 4.5 1.5 5.34 1.5 6.375V13.5h12V6.375c0-1.036-.84-1.875-1.875-1.875h-8.25ZM13.5 15h-12v2.625c0 1.035.84 1.875 1.875 1.875h.375a3 3 0 1 1 6 0h3a.75.75 0 0 0 .75-.75V15Z\"/>  <path d=\"M8.25 19.5a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0ZM15.75 6.75a.75.75 0 0 0-.75.75v11.25c0 .087.015.17.042.248a3 3 0 0 1 5.958.464c.853-.175 1.522-.935 1.464-1.883a18.659 18.659 0 0 0-3.732-10.104 1.837 1.837 0 0 0-1.47-.725H15.75Z\"/>  <path d=\"M19.5 19.5a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0Z\"/>"
+            },
+            "sparkles": {
+                label: "Sparkles",
+                outline: "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z\"/>",
+                solid: "<path fill-rule=\"evenodd\" d=\"M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5ZM16.5 15a.75.75 0 0 1 .712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 0 1 0 1.422l-1.183.395c-.447.15-.799.5-.948.948l-.395 1.183a.75.75 0 0 1-1.422 0l-.395-1.183a1.5 1.5 0 0 0-.948-.948l-1.183-.395a.75.75 0 0 1 0-1.422l1.183-.395c.447-.15.799-.5.948-.948l.395-1.183A.75.75 0 0 1 16.5 15Z\" clip-rule=\"evenodd\"/>"
+            }
+        };
+
+        const colourTargetButtons = document.querySelectorAll(".colour-target");
+
+        const activeColourDescription = document.getElementById("active-colour-description");
+
+        const paletteGrid = document.getElementById("palette-grid");
+
+        const paletteSpecialGrid = document.getElementById("palette-special-grid");
+
+        const palettePanel = document.getElementById("palette-panel");
+
+        const paletteCloseButton = document.getElementById("palette-close");
+
+        const blockStyles = document.getElementById("block-styles");
+
+        const paletteSwatchStyles = document.getElementById("palette-swatch-styles");
+
+        const copyHtmlButton = document.getElementById("copy-html-button");
+
+        const copyCssButton = document.getElementById("copy-css-button");
+
+        const fallbackHeading = document.getElementById("fallback-heading");
+
+        // Remembers the timers that reset the copy button labels.
+        const feedbackTimers = new Map();
+
+
+
+
+        const copyStatus = document.getElementById("copy-status");
+
+        const fallbackContainer = document.getElementById("fallback-container");
+
+        const fallbackTextarea = document.getElementById("fallback-html");
+
+        // Sample images are hosted online, so the same full URLs work
+        // in the preview and in pages saved on students' own computers.
+
+        const appImageFolder = "https://lunevedy.com/v2/assets/img/";
+
+        const exportedImageFolder = "https://lunevedy.com/v2/assets/img/";
+
+
+        // Remembers which colour row opened the palette.
+        let paletteOpener = null;
+
+
+        // -----------------------------------------
+        // 2. Tailwind colour palette and presets
+        // -----------------------------------------
+
+        const colourFamilies = [
+            "slate", "gray", "zinc", "neutral", "stone",
+            "red", "orange", "amber", "yellow", "lime",
+            "green", "emerald", "teal", "cyan", "sky",
+            "blue", "indigo", "violet", "purple", "fuchsia",
+            "pink", "rose"
+        ];
+
+        const colourShades = [
+            "50", "100", "200", "300", "400", "500",
+            "600", "700", "800", "900", "950"
+        ];
+
+        const specialColours = ["black", "white"];
+
+        // One colour per target: section background, H2, intro text,
+        // H3, card text and column (card) background.
+        const appearancePresets = {
+            light: {
+                background: "white", heading: "black", intro: "black",
+                cardHeading: "black", cardText: "black", cardBackground: "slate-100",
+                buttonBackground: "slate-900", buttonText: "white",
+                badgeBackground: "black", badgeText: "white",
+                cardBorder: "slate-300", cardShadow: "slate-900",
+                icon: "blue-700"
+            },
+            dark: {
+                background: "slate-900", heading: "white", intro: "white",
+                cardHeading: "white", cardText: "white", cardBackground: "slate-800",
+                buttonBackground: "white", buttonText: "slate-900",
+                badgeBackground: "white", badgeText: "black",
+                cardBorder: "slate-600", cardShadow: "black",
+                icon: "sky-300"
+            }
+        };
+
+        const targetLabels = {
+            background: "Section background: ",
+            heading: "H2 colour: ",
+            intro: "Intro text colour: ",
+            cardHeading: "H3 colour: ",
+            cardText: "Card text colour: ",
+            cardBackground: "Column background: ",
+            cardBorder: "Border colour: ",
+            icon: "Icon colour: ",
+            cardShadow: "Shadow colour: ",
+            buttonBackground: "Button background: ",
+            buttonText: "Button text: ",
+            badgeBackground: "Badge background: ",
+        badgeText: "Badge text: "
+        };
+
+
+        // -----------------------------------------
+        // 3. Store all settings in one object
+        // -----------------------------------------
+
+        const settings = {
+
+            badgeEnabled: false,
+
+            badgeShape: "rounded",
+
+            badgeBold: true,
+
+            appearance: "light",
+
+            showIntro: showIntro.checked,
+
+            cardBackground: cardBackground.checked,
+
+            cardBorders: cardBorders.checked,
+
+            illustration: "image",
+
+            iconStyle: "outline",
+
+            iconSize: "medium",
+
+            iconAlign: "centre",
+
+            // One icon per card, in card order.
+            cardIcons: ["user-group", "chat-bubble-left-right", "light-bulb", "rocket-launch", "shield-check", "star", "heart", "clock"],
+
+            borderWidth: "2",
+
+            borderCorners: "rounded",
+
+            cardShadow: "none",
+
+
+
+            showButton: showButton.checked,
+
+            buttonShape: "rounded",
+
+            buttonStyle: "solid",
+
+            buttonIconEnabled: showButtonIcon.checked,
+
+            buttonIcon: "arrow-right",
+
+            cardCount: 4,
+
+            smallColumns: 1,
+
+
+            headingSize: "normal",
+
+            introSize: "normal",
+
+            introAlign: "centre",
+
+            h2Bold: true,
+
+            h2Italic: false,
+
+            h3Bold: h3Bold.checked,
+
+            h3Italic: h3Italic.checked,
+
+            activeColourTarget: "background",
+
+            colours: { ...appearancePresets.light },
+
+            imageAlts: Array.from(altInputs).map(function(input) {
+                return input.value;
+            })
+
+        };
+
+
+        // -----------------------------------------
+        // 4. Build the colour palette
+        // -----------------------------------------
+
+        function createPaletteSwatchStyles() {
+
+            const allColours = [];
+
+            colourFamilies.forEach(function(family) {
+                colourShades.forEach(function(shade) {
+                    allColours.push(family + "-" + shade);
+                });
+            });
+
+            allColours.push(...specialColours);
+
+            // One rule per colour, used by swatches and row chips.
+            const rules = allColours.map(function(colour) {
+                return `
+                    .palette-swatch[data-colour="${colour}"],
+                    .colour-chip[data-colour="${colour}"] {
+                        background-color: var(--color-${colour});
+                    }
+                `;
+            });
+
+            paletteSwatchStyles.textContent = rules.join("\n");
+
+        }
+
+
+        function createColourSwatch(colourName) {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+
+            button.className = "palette-swatch";
+
+            button.dataset.colour = colourName;
+
+            button.setAttribute("aria-label", colourName.replace("-", " ") + " colour");
+
+            button.setAttribute("aria-pressed", "false");
+
+            button.title = colourName;
+
+            button.addEventListener("click", function() {
+                selectColour(colourName);
+            });
+
+            return button;
+
+        }
+
+
+        function buildColourPalette() {
+
+            const cornerHeading = document.createElement("span");
+
+            cornerHeading.className = "palette-column-heading";
+
+            cornerHeading.textContent = "Colour";
+
+            paletteGrid.appendChild(cornerHeading);
+
+            colourShades.forEach(function(shade) {
+
+                const heading = document.createElement("span");
+
+                heading.className = "palette-column-heading";
+
+                heading.textContent = shade;
+
+                paletteGrid.appendChild(heading);
+
+            });
+
+            colourFamilies.forEach(function(family) {
+
+                const rowHeading = document.createElement("span");
+
+                rowHeading.className = "palette-row-heading";
+
+                rowHeading.textContent = family.charAt(0).toUpperCase() + family.slice(1);
+
+                paletteGrid.appendChild(rowHeading);
+
+                colourShades.forEach(function(shade) {
+                    paletteGrid.appendChild(createColourSwatch(family + "-" + shade));
+                });
+
+            });
+
+            const specialHeading = document.createElement("span");
+
+            specialHeading.className = "palette-row-heading";
+
+            specialHeading.textContent = "Colour";
+
+            paletteSpecialGrid.appendChild(specialHeading);
+
+            specialColours.forEach(function(colourName) {
+                paletteSpecialGrid.appendChild(createColourSwatch(colourName));
+            });
+
+        }
+
+
+        // -----------------------------------------
+        // 5. Colours
+        // -----------------------------------------
+
+        function updateColourStyles() {
+
+            // Colours are Tailwind classes on the block's elements.
+
+            applyBlockClasses();
+
+        }
+
+
+        function isTargetDisabled(target) {
+
+            // Badge colours only while the badge is shown.
+
+            if (target === "badgeBackground" || target === "badgeText") {
+                return !settings.badgeEnabled || !settings.showIntro;
+            }
+
+            // Intro colours are unavailable while the intro is hidden;
+            // the column background only applies when switched on.
+
+            if (target === "heading" || target === "intro") {
+                return !settings.showIntro;
+            }
+
+            if (target === "cardBackground") {
+                return !settings.cardBackground;
+            }
+
+            if (target === "icon") {
+                return settings.illustration !== "icon";
+            }
+
+            if (target === "cardBorder") {
+                return !settings.cardBorders;
+            }
+
+            if (target === "cardShadow") {
+                return !settings.cardBorders || settings.cardShadow === "none";
+            }
+
+            if (target === "buttonText") {
+                return !settings.showButton || settings.buttonStyle === "outline";
+            }
+
+            if (target === "buttonBackground") {
+                return !settings.showButton;
+            }
+
+            return false;
+
+        }
+
+
+        function updateColourTargetButtons() {
+
+            colourTargetButtons.forEach(function(button) {
+
+                const target = button.dataset.target;
+
+                const isActive = target === settings.activeColourTarget;
+
+                const targetColour = settings.colours[target];
+
+                button.setAttribute("aria-pressed", String(isActive));
+
+                button.disabled = isTargetDisabled(target);
+
+                button.querySelector(".colour-chip").dataset.colour = targetColour;
+
+                button.querySelector(".colour-target-name").textContent = targetColour;
+
+                button.setAttribute("aria-expanded", String(isActive && !palettePanel.hidden));
+
+            });
+
+            activeColourDescription.textContent =
+                targetLabels[settings.activeColourTarget] + settings.colours[settings.activeColourTarget];
+
+        }
+
+
+        function updateSelectedSwatch() {
+
+            const selectedColour = settings.colours[settings.activeColourTarget];
+
+            document.querySelectorAll(".palette-swatch").forEach(function(swatch) {
+                swatch.setAttribute("aria-pressed", String(swatch.dataset.colour === selectedColour));
+            });
+
+        }
+
+
+        function selectColourTarget(target) {
+
+            if (isTargetDisabled(target)) {
+                return;
+            }
+
+            settings.activeColourTarget = target;
+
+            updateColourTargetButtons();
+
+            updateSelectedSwatch();
+
+        }
+
+
+        function selectColour(colourName) {
+
+            settings.colours[settings.activeColourTarget] = colourName;
+
+            updateColourStyles();
+
+            updateColourTargetButtons();
+
+            updateSelectedSwatch();
+
+            updateFallbackHTML();
+
+        }
+
+
+        function handleAppearanceChange(event) {
+
+            // Light or Dark resets all six colours.
+
+            settings.appearance = event.target.value;
+
+            settings.colours = { ...appearancePresets[settings.appearance] };
+
+            updateColourStyles();
+
+            updateColourTargetButtons();
+
+            updateSelectedSwatch();
+
+            updateFallbackHTML();
+
+        }
+
+
+        // -----------------------------------------
+        // 6. Layout, sizes and text effects
+        // -----------------------------------------
+
+        function getHoverColour(colour) {
+
+            // One shade lighter for hover. The lightest shades (and white)
+            // have nothing lighter, so they go one shade darker instead.
+
+            if (colour === "white") {
+                return "slate-200";
+            }
+
+            if (colour === "black") {
+                return "slate-800";
+            }
+
+            const match = colour.match(/^([a-z]+)-(\d+)$/);
+
+            if (!match) {
+                return colour;
+            }
+
+            const index = shadeOrder.indexOf(match[2]);
+
+            return match[1] + "-" + shadeOrder[index > 0 ? index - 1 : 1];
+
+        }
+
+
+        function getButtonIcon() {
+
+            // The icon the button shows, or "none".
+
+            return settings.buttonIconEnabled ? settings.buttonIcon : "none";
+
+        }
+
+
+        function getIconSVG(name) {
+
+            // The full SVG for an icon, with its nudge class if it has one.
+
+            const icon = buttonIcons[name];
+
+            const nudgeClass = icon.nudge ? " four-col-icon-nudge-" + icon.nudge : "";
+
+            return `<svg class="four-col-button-icon${nudgeClass}" ${icon.svg}</svg>`;
+
+        }
+
+
+        function setPreviewIcon(button, name) {
+
+            // Only change the icon when it differs, so hover effects aren't interrupted.
+
+            if (button.dataset.icon === name) {
+                return;
+            }
+
+            button.dataset.icon = name;
+
+            const oldIcon = button.querySelector(".four-col-button-icon");
+
+            if (oldIcon) {
+                oldIcon.remove();
+            }
+
+            if (name !== "none") {
+                button.insertAdjacentHTML("beforeend", getIconSVG(name));
+            }
+
+        }
+
+
+        function getCardButtonHTML(card, classes) {
+
+            // A card's button: a link, with its icon after the text when there is one.
+
+            if (!settings.showButton) {
+                return "";
+            }
+
+            const buttonText = escapeHTML(card.querySelector("[data-button-text]").innerText.trim());
+
+            const iconName = getButtonIcon();
+
+            const linkHTML = iconName === "none"
+                ? `<a href="#" class="${classes.button}">${buttonText}</a>`
+                : `<a href="#" class="${classes.button}">
+                        ${buttonText}
+                        ${getIconSVG(iconName)}
+                    </a>`;
+
+            return `
+                <div class="four-col-buttons">
+                    ${linkHTML}
+                </div>`;
+
+        }
+
+
+        function getCardIconClasses() {
+
+            // The icon's size and colour as Tailwind classes.
+
+            const sizes = { small: "size-10", medium: "size-14", large: "size-16" };
+
+            // Centred icons use auto side margins (mx-auto).
+
+            return ["four-col-icon", sizes[settings.iconSize], settings.iconAlign === "centre" ? "mx-auto" : "", "text-" + settings.colours.icon].filter(Boolean).join(" ");
+
+        }
+
+
+        function getCardIconSVG(name, classes) {
+
+            // A full inline SVG for an icon in the chosen style.
+
+            const style = settings.iconStyle;
+
+            const attributes = style === "outline"
+                ? 'fill="none" stroke="currentColor" stroke-width="1.5"'
+                : 'fill="currentColor"';
+
+            return `<svg class="${classes}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ${attributes} aria-hidden="true">${cardIcons[name][style]}</svg>`;
+
+        }
+
+
+        function updateCardIcons() {
+
+            // Show icons or images, and keep each icon's look up to date.
+
+            const showIcons = settings.illustration === "icon";
+
+            const classes = getCardIconClasses();
+
+            cardIconButtons.forEach(function(button, index) {
+
+                const name = settings.cardIcons[index];
+
+                button.className = classes + " four-col-icon-button";
+
+                button.hidden = !showIcons;
+
+                const key = name + "-" + settings.iconStyle;
+
+                if (button.dataset.key !== key) {
+                    button.dataset.key = key;
+                    button.innerHTML = getCardIconSVG(name, "size-full");
+                }
+
+                button.setAttribute("aria-label", "Change the icon for card " + (index + 1) + " (now " + cardIcons[name].label + ")");
+
+            });
+
+            cardLinkParts.forEach(function(part) {
+                part.image.hidden = showIcons;
+                part.frame.hidden = showIcons;
+            });
+
+            iconOptions.hidden = !showIcons;
+
+            // Alt text doesn't apply to icons.
+
+            altInputs.forEach(function(input) {
+                input.disabled = showIcons;
+            });
+
+        }
+
+
+        function openIconPanel(button) {
+
+            iconPanelCard = Number(button.dataset.cardIcon);
+
+            const current = settings.cardIcons[iconPanelCard];
+
+            iconPanelGrid.innerHTML = Object.keys(cardIcons).map(function(name) {
+                return `<button type="button" class="icon-panel-option" data-icon="${name}" title="${cardIcons[name].label}" aria-label="${cardIcons[name].label}" aria-pressed="${name === current}">${getCardIconSVG(name, "")}</button>`;
+            }).join("");
+
+            // Place the chooser just below the icon, kept on screen.
+
+            const box = button.getBoundingClientRect();
+
+            iconPanel.hidden = false;
+
+            const panelBox = iconPanel.getBoundingClientRect();
+
+            const left = Math.min(box.left, window.innerWidth - panelBox.width - 12);
+
+            const below = box.bottom + 8;
+
+            const top = below + panelBox.height > window.innerHeight
+                ? Math.max(12, box.top - panelBox.height - 8)
+                : below;
+
+            iconPanel.style.left = left + "px";
+
+            iconPanel.style.top = top + "px";
+
+            iconPanelGrid.querySelector('[aria-pressed="true"]').focus();
+
+        }
+
+
+        function closeIconPanel(returnFocus) {
+
+            if (iconPanel.hidden) {
+                return;
+            }
+
+            iconPanel.hidden = true;
+
+            if (returnFocus && iconPanelCard !== null) {
+                cardIconButtons[iconPanelCard].focus();
+            }
+
+        }
+
+
+        function chooseCardIcon(name) {
+
+            settings.cardIcons[iconPanelCard] = name;
+
+            updateCardIcons();
+
+            updateFallbackHTML();
+
+            closeIconPanel(true);
+
+        }
+
+
+        function getBorderClasses() {
+
+            // The card border choices as Tailwind classes.
+
+            if (!settings.cardBorders) {
+                return [];
+            }
+
+            const c = settings.colours;
+
+            const widths = { "1": "border", "2": "border-2", "3": "border-3", "4": "border-4" };
+
+            const shadows = {
+                none: "",
+                soft: "shadow-lg shadow-" + c.cardShadow + "/20",
+                solid: "shadow-[4px_4px_0_var(--color-" + c.cardShadow + ")]"
+            };
+
+            return [
+                widths[settings.borderWidth],
+                "border-" + c.cardBorder,
+                settings.borderCorners === "rounded" ? "rounded-xl" : "rounded-none",
+                shadows[settings.cardShadow]
+            ];
+
+        }
+
+
+        function getSectionClasses() {
+
+            // Block classes for the section: the layout options, plus its
+            // background colour as a Tailwind class.
+
+            return [
+                "four-col",
+                settings.introAlign === "left" ? "four-col-intro-left" : "",
+                settings.cardBackground ? "four-col-card-bg" : "",
+                settings.cardBorders ? "four-col-bordered" : "",
+                settings.smallColumns === 2 ? "four-col-small-2" : "",
+                "bg-" + settings.colours.background
+            ].filter(Boolean);
+
+        }
+
+
+        function getElementClasses() {
+
+            // Every other choice is a Tailwind class on the element it affects,
+            // so two four-column sections on one page can look different.
+
+            const c = settings.colours;
+
+            const join = function(list) {
+                return list.filter(Boolean).join(" ");
+            };
+
+            return {
+                badge: join([
+                    "four-col-badge",
+                    { rectangle: "", rounded: "rounded-md", pill: "rounded-full" }[settings.badgeShape],
+                    settings.badgeBold ? "font-bold" : "",
+                    "bg-" + settings.colours.badgeBackground,
+                    "text-" + settings.colours.badgeText
+                ]),
+                heading: join(["text-" + c.heading, settings.h2Bold ? "font-bold" : "", settings.h2Italic ? "italic" : "", settings.headingSize === "larger" ? "text-5xl md:text-6xl" : ""]),
+                intro: join(["text-" + c.intro, settings.introSize === "larger" ? "text-2xl" : ""]),
+                card: join(["four-col-card", settings.cardBackground ? "bg-" + c.cardBackground : "", ...getBorderClasses()]),
+                cardHeading: join(["text-" + c.cardHeading, settings.h3Bold ? "font-bold" : "", settings.h3Italic ? "italic" : ""]),
+                cardText: "text-" + c.cardText,
+                button: join([
+                    "four-col-button",
+                    { rectangle: "", rounded: "rounded-lg", pill: "rounded-full" }[settings.buttonShape],
+                    // Solid: filled background. Outline: transparent background,
+                    // with the border and text in the button colour.
+                    ...(settings.buttonStyle === "outline"
+                        ? [
+                            "bg-transparent",
+                            "border-" + c.buttonBackground,
+                            "text-" + c.buttonBackground,
+                            "hover:border-" + getHoverColour(c.buttonBackground),
+                            "hover:text-" + getHoverColour(c.buttonBackground)
+                        ]
+                        : [
+                            "bg-" + c.buttonBackground,
+                            "text-" + c.buttonText,
+                            "hover:bg-" + getHoverColour(c.buttonBackground)
+                        ])
+                ])
+            };
+
+        }
+
+
+        function applyBlockClasses() {
+
+            // The preview uses exactly the classes that Copy HTML exports.
+
+            const classes = getElementClasses();
+
+            sectionPreview.className = getSectionClasses().join(" ");
+
+            sectionHeading.className = classes.heading;
+
+            sectionBadge.className = classes.badge;
+
+            sectionBadge.hidden = !settings.badgeEnabled;
+
+            badgeOptions.hidden = !settings.badgeEnabled;
+
+            sectionIntroText.className = classes.intro;
+
+            cardLinkParts.forEach(function(part) {
+
+                part.card.className = classes.card;
+
+                part.heading.className = classes.cardHeading;
+
+                part.card.querySelector(".four-col-card-body p").className = classes.cardText;
+
+            });
+
+            // Card buttons: hidden while switched off; their text and choices are kept.
+
+            cardButtonLinks.forEach(function(button) {
+
+                button.className = classes.button;
+    
+
+
+                button.parentElement.hidden = !settings.showButton;
+
+                setPreviewIcon(button, getButtonIcon());
+
+            });
+
+            buttonOptions.hidden = !settings.showButton;
+
+            buttonIconOptions.hidden = !settings.buttonIconEnabled;
+
+
+            updateCardIcons();
+
+            // Outline buttons have one colour (border and text), so the
+            // background row becomes "Button colour" and the text row hides.
+
+            const buttonColourRow = document.querySelector('.colour-target[data-target="buttonBackground"]');
+
+            buttonColourRow.querySelector("span").textContent =
+                settings.buttonStyle === "outline" ? "Button colour" : "Button background";
+
+            document.querySelector('.colour-target[data-target="buttonText"]').hidden =
+                settings.buttonStyle === "outline";
+        }
+
+
+        function updateSection() {
+
+            settings.showIntro = showIntro.checked;
+
+            settings.badgeEnabled = showBadge.checked;
+
+            // The badge sits in the intro, so it needs the intro.
+            showBadge.disabled = !settings.showIntro;
+
+            settings.cardBackground = cardBackground.checked;
+
+            settings.cardBorders = cardBorders.checked;
+
+            borderOptions.hidden = !settings.cardBorders;
+
+            settings.showButton = showButton.checked;
+
+            settings.buttonIconEnabled = showButtonIcon.checked;
+
+            settings.h3Bold = h3Bold.checked;
+
+            settings.h3Italic = h3Italic.checked;
+
+            applyBlockClasses();
+
+            // Hide the intro without deleting it, so its text returns.
+            // Disable its controls meanwhile; their settings are kept.
+
+            columnsIntro.hidden = !settings.showIntro;
+
+            h2Effects.disabled = !settings.showIntro;
+
+            document.querySelectorAll('input[name="heading-size"], input[name="intro-size"], input[name="intro-align"]').forEach(function(option) {
+                option.disabled = !settings.showIntro;
+            });
+
+            // Show 4 or 8 cards. Extra cards are hidden, not deleted,
+            // so their edited text returns when they are shown again.
+
+            columnCards.forEach(function(card, index) {
+                card.hidden = index >= settings.cardCount;
+            });
+
+            // If a disabled colour row was selected, switch to the section background.
+
+            if (isTargetDisabled(settings.activeColourTarget)) {
+                settings.activeColourTarget = "background";
+            }
+
+            updateColourTargetButtons();
+
+            updateSelectedSwatch();
+
+            updateFallbackHTML();
+
+        }
+
+
+        // -----------------------------------------
+        // Card parts. Each image sits in a frame (for the hover zoom).
+        // -----------------------------------------
+
+        const cardLinkParts = Array.from(columnCards).map(function(card) {
+
+            const image = card.querySelector("img");
+
+            const frame = document.createElement("div");
+
+            frame.className = "four-col-image";
+
+            card.insertBefore(frame, image);
+
+            frame.appendChild(image);
+
+            return {
+                card: card,
+                image: image,
+                frame: frame,
+                heading: card.querySelector("h3"),
+                headingText: card.querySelector(".heading-text")
+            };
+
+        });
+
+
+        function preventPreviewNavigation(event) {
+
+            // Links in the preview go nowhere, so clicks can edit the text.
+
+            if (event.target.closest("a")) {
+                event.preventDefault();
+            }
+
+        }
+
+
+        function handleOptionChange(event) {
+
+            // The radio group's name says which setting it changes.
+
+            const name = event.target.name;
+
+            const value = event.target.value;
+
+            if (name === "card-count") {
+                settings.cardCount = Number(value);
+            } else if (name === "small-columns") {
+                settings.smallColumns = Number(value);
+            } else if (name === "h2-weight") {
+                settings.h2Bold = value === "bold";
+            } else if (name === "h2-style") {
+                settings.h2Italic = value === "italic";
+            } else if (name === "button-style") {
+                settings.buttonStyle = value;
+            } else if (name === "button-shape") {
+                settings.buttonShape = value;
+            } else if (name === "card-illustration") {
+                settings.illustration = value;
+            } else if (name === "icon-style") {
+                settings.iconStyle = value;
+            } else if (name === "icon-size") {
+                settings.iconSize = value;
+            } else if (name === "icon-align") {
+                settings.iconAlign = value;
+            } else if (name === "border-width") {
+                settings.borderWidth = value;
+            } else if (name === "border-corners") {
+                settings.borderCorners = value;
+            } else if (name === "card-shadow") {
+                settings.cardShadow = value;
+            } else if (name === "badge-shape") {
+                settings.badgeShape = value;
+            } else if (name === "badge-weight") {
+                settings.badgeBold = value === "bold";
+            } else if (name === "button-icon") {
+                settings.buttonIcon = value;
+            } else {
+                const settingForGroup = {
+                    "heading-size": "headingSize",
+                    "intro-size": "introSize",
+                    "intro-align": "introAlign"
+                };
+                settings[settingForGroup[name]] = value;
+            }
+
+            updateSection();
+
+        }
+
+
+        function handleAltInput(event) {
+
+            // Alt text belongs to the image, so every card using it updates.
+
+            const imageIndex = event.target.dataset.index;
+
+            settings.imageAlts[imageIndex] = event.target.value;
+
+            document.querySelectorAll(`.four-col-card[data-image-index="${imageIndex}"] img`).forEach(function(image) {
+                image.alt = event.target.value;
+            });
+
+            updateFallbackHTML();
+
+        }
+
+
+        // -----------------------------------------
+        // 7. Keep edited text plain
+        // -----------------------------------------
+
+        function handlePlainTextPaste(event) {
+
+            event.preventDefault();
+
+            const pastedText = event.clipboardData.getData("text/plain");
+
+            const selection = window.getSelection();
+
+            if (!selection || selection.rangeCount === 0) {
+                return;
+            }
+
+            const range = selection.getRangeAt(0);
+
+            // Insert a text node instead of pasted HTML.
+
+            range.deleteContents();
+
+            const textNode = document.createTextNode(pastedText);
+
+            range.insertNode(textNode);
+
+            range.setStartAfter(textNode);
+
+            range.collapse(true);
+
+            selection.removeAllRanges();
+
+            selection.addRange(range);
+
+            event.currentTarget.dispatchEvent(new Event("input", { bubbles: true }));
+
+        }
+
+
+        // Each line break in the H2 becomes a <br> that only works on
+        // md screens and wider; on phones the heading wraps naturally
+        // (the space before it keeps the words apart).
+        function getHeadingWithBreaks(heading) {
+
+            return heading.innerText
+                .split("\n")
+                .map((line) => escapeHTML(line.trim()))
+                .filter((line) => line !== "")
+                .join(' <br class="max-md:hidden">');
+
+        }
+
+
+        function preventLineBreak(event) {
+
+            // Each heading and paragraph stays a single block of text.
+            // In the H2 only, Shift+Enter adds a line break (<br>).
+
+            if (event.key === "Enter") {
+                event.preventDefault();
+
+                if (event.shiftKey && event.currentTarget === sectionHeading) {
+                    document.execCommand("insertLineBreak");
+                }
+            }
+
+        }
+
+
+        // Card text keeps any <i> or <em> (italic) words; everything
+        // else is exported as plain text.
+        function getTextWithItalics(element) {
+
+            let html = "";
+
+            element.childNodes.forEach((node) => {
+                if (node.nodeType === Node.TEXT_NODE) {
+                    html += escapeHTML(node.textContent);
+                } else if (node.nodeName === "I" || node.nodeName === "EM") {
+                    html += "<i>" + escapeHTML(node.textContent) + "</i>";
+                } else if (node.nodeName === "BR") {
+                    html += " ";
+                } else {
+                    html += escapeHTML(node.textContent);
+                }
+            });
+
+            return html.replace(/\s+/g, " ").trim();
+
+        }
+
+        function escapeHTML(text) {
+
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+
+        }
+
+
+        // -----------------------------------------
+        // 8. Generate the standalone HTML document
+        // -----------------------------------------
+
+        function generateHTML() {
+
+            // The block only: paste it into your page. Its CSS comes from Copy CSS.
+
+            const classes = getElementClasses();
+
+            const badgeHTML = settings.badgeEnabled
+                ? `
+        <span class="${classes.badge}">${escapeHTML(sectionBadge.innerText.trim())}</span>`
+                : "";
+
+            const introHTML = settings.showIntro
+                ? `
+    <div class="four-col-intro">${badgeHTML}
+        <h2 class="${classes.heading}">${getHeadingWithBreaks(sectionHeading)}</h2>
+        <p class="${classes.intro}">${escapeHTML(sectionIntroText.innerText.trim())}</p>
+    </div>
+`
+                : "";
+
+            // Only the visible cards, with their latest text.
+
+            const cardsHTML = cardLinkParts.slice(0, settings.cardCount).map(function(part, index) {
+
+                const card = part.card;
+
+                const headingText = escapeHTML(part.headingText.innerText.trim());
+
+                const imageHTML = `<img src="${exportedImageFolder}${part.image.dataset.file}" alt="${escapeHTML(settings.imageAlts[card.dataset.imageIndex].trim())}" loading="lazy" decoding="async">`;
+
+                const headingClass = classes.cardHeading ? ` class="${classes.cardHeading}"` : "";
+
+                return `
+        <article class="${classes.card}">
+            ${settings.illustration === "icon" ? getCardIconSVG(settings.cardIcons[index], getCardIconClasses()) : `<div class="four-col-image">${imageHTML}</div>`}
+            <div class="four-col-card-body">
+                <h3${headingClass}>${headingText}</h3>
+                <p class="${classes.cardText}">${getTextWithItalics(card.querySelector(".four-col-card-body p"))}</p>${getCardButtonHTML(card, classes)}
+            </div>
+        </article>`;
+
+            }).join("\n");
+
+            return `<!-- Four-column section -->
+<section class="${getSectionClasses().join(" ")}">
+${introHTML}
+    <div class="four-col-grid">
+${cardsHTML}
+
+    </div>
+</section>
+`;
+
+        }
+
+
+        function updateFallbackHTML() {
+
+            // Keep the manual-copy box up to date with the latest settings.
+
+            fallbackTextarea.value = getCopyDetails(fallbackKind).text;
+
+        }
+
+
+        // -----------------------------------------
+        // 9. Pop-out palette panel
+        // -----------------------------------------
+
+        function openPalettePanel(button) {
+
+            palettePanel.hidden = false;
+
+            paletteOpener = button;
+
+            updateColourTargetButtons();
+
+            // Start keyboard users on the selected swatch.
+
+            const selectedSwatch =
+                palettePanel.querySelector('.palette-swatch[aria-pressed="true"]') ||
+                palettePanel.querySelector(".palette-swatch");
+
+            selectedSwatch.focus();
+
+        }
+
+
+        function closePalettePanel(returnFocus) {
+
+            if (palettePanel.hidden) {
+                return;
+            }
+
+            palettePanel.hidden = true;
+
+            updateColourTargetButtons();
+
+            if (returnFocus && paletteOpener && !paletteOpener.disabled) {
+                paletteOpener.focus();
+            }
+
+        }
+
+
+        function handleColourTargetClick(event) {
+
+            const button = event.currentTarget;
+
+            const target = button.dataset.target;
+
+            // Clicking the open row again closes the palette.
+
+            if (!palettePanel.hidden && settings.activeColourTarget === target) {
+                closePalettePanel(true);
+                return;
+            }
+
+            selectColourTarget(target);
+
+            openPalettePanel(button);
+
+        }
+
+
+        function handleOutsideClick(event) {
+
+            if (
+                !palettePanel.hidden &&
+                !palettePanel.contains(event.target) &&
+                !event.target.closest(".colour-target")
+            ) {
+                closePalettePanel(false);
+            }
+
+        }
+
+
+        function handleEscapeKey(event) {
+
+            if (event.key === "Escape") {
+                closePalettePanel(true);
+            }
+
+        }
+
+
+        // -----------------------------------------
+        // 10. Copy HTML to the clipboard
+        // -----------------------------------------
+
+        // Which text the manual-copy box shows if copying is unavailable.
+        let fallbackKind = "html";
+
+
+        function getCopyDetails(kind) {
+
+            // What each copy button copies, and what to tell the student.
+
+            if (kind === "css") {
+                return {
+                    button: copyCssButton,
+                    text: generateCSS(),
+                    success: "CSS copied—paste it into the <style> element in your page’s <head>. You only need it once per block type.",
+                    fallbackLabel: "Your block CSS – select and copy manually"
+                };
+            }
+
+            return {
+                button: copyHtmlButton,
+                text: generateHTML(),
+                success: "HTML copied—paste it into your page in VS Code.",
+                fallbackLabel: "Your block HTML – select and copy manually"
+            };
+
+        }
+
+
+        function showCopiedFeedback(button) {
+
+            const label = button.querySelector(".button-label");
+
+            if (!button.dataset.label) {
+                button.dataset.label = label.textContent;
+            }
+
+            button.classList.add("action-success");
+
+            label.textContent = "Copied!";
+
+            button.querySelector(".idle-icon").hidden = true;
+
+            button.querySelector(".done-icon").hidden = false;
+
+            clearTimeout(feedbackTimers.get(button));
+
+            // Return the button to normal after two seconds.
+
+            feedbackTimers.set(button, setTimeout(function() {
+
+                button.classList.remove("action-success");
+
+                label.textContent = button.dataset.label;
+
+                button.querySelector(".idle-icon").hidden = false;
+
+                button.querySelector(".done-icon").hidden = true;
+
+            }, 2000));
+
+        }
+
+
+        async function copyToClipboard(kind) {
+
+            const details = getCopyDetails(kind);
+
+            copyStatus.textContent = "";
+
+            try {
+
+                if (!navigator.clipboard || !navigator.clipboard.writeText) {
+                    throw new Error("Clipboard API unavailable");
+                }
+
+                await navigator.clipboard.writeText(details.text);
+
+                // Only report success after copying succeeds.
+
+                copyStatus.textContent = details.success;
+
+                fallbackContainer.hidden = true;
+
+                showCopiedFeedback(details.button);
+
+            } catch (error) {
+
+                // Offer a manual-copy alternative.
+
+                fallbackKind = kind;
+
+                fallbackHeading.textContent = details.fallbackLabel;
+
+                fallbackTextarea.value = details.text;
+
+                fallbackContainer.hidden = false;
+
+                copyStatus.textContent =
+                    "Automatic copying is unavailable. Select and copy the text below.";
+
+                fallbackTextarea.focus();
+
+                fallbackTextarea.select();
+
+            }
+
+        }
+
+
+        function generateCSS() {
+
+            // The block's structural CSS, the same for every block of this type.
+            // Remove the shared indentation so it pastes neatly anywhere.
+
+            const lines = blockStyles.textContent.replace(/^\s*\n/, "").replace(/\s+$/, "").split("\n");
+
+            const indent = Math.min(...lines.filter(function(line) {
+                return line.trim() !== "";
+            }).map(function(line) {
+                return line.match(/^ */)[0].length;
+            }));
+
+            return "/* ===== Four-column section ===== */\n\n" + lines.map(function(line) {
+                return line.slice(indent);
+            }).join("\n") + "\n";
+
+        }
+
+
+        // -----------------------------------------
+        // 11. Event listeners
+        // -----------------------------------------
+
+        appearanceOptions.forEach(function(option) {
+            option.addEventListener("change", handleAppearanceChange);
+        });
+
+        sectionPreview.addEventListener("click", preventPreviewNavigation);
+
+        [showIntro, showBadge, cardBackground, cardBorders, showButton, showButtonIcon, h3Bold, h3Italic].forEach(function(control) {
+            control.addEventListener("change", updateSection);
+        });
+
+        optionRadios.forEach(function(option) {
+            option.addEventListener("change", handleOptionChange);
+        });
+
+        altInputs.forEach(function(input) {
+            input.addEventListener("input", handleAltInput);
+        });
+
+        colourTargetButtons.forEach(function(button) {
+            button.addEventListener("click", handleColourTargetClick);
+        });
+
+        paletteCloseButton.addEventListener("click", function() {
+            closePalettePanel(true);
+        });
+
+        document.addEventListener("pointerdown", handleOutsideClick);
+
+        document.addEventListener("keydown", handleEscapeKey);
+
+        editableElements.forEach(function(element) {
+
+            element.addEventListener("paste", handlePlainTextPaste);
+
+            element.addEventListener("keydown", preventLineBreak);
+
+            element.addEventListener("input", updateFallbackHTML);
+
+        });
+
+        copyHtmlButton.addEventListener("click", function() {
+            copyToClipboard("html");
+        });
+
+        copyCssButton.addEventListener("click", function() {
+            copyToClipboard("css");
+        });
+
+
+        // -----------------------------------------
+        // 12. Initialise the application
+        // -----------------------------------------
+
+        // -----------------------------------------
+        // Card icon chooser
+        // -----------------------------------------
+
+        cardIconButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                if (!iconPanel.hidden && iconPanelCard === Number(button.dataset.cardIcon)) {
+                    closeIconPanel(true);
+                } else {
+                    openIconPanel(button);
+                }
+
+            });
+
+        });
+
+        iconPanelGrid.addEventListener("click", function(event) {
+
+            const option = event.target.closest("[data-icon]");
+
+            if (option) {
+                chooseCardIcon(option.dataset.icon);
+            }
+
+        });
+
+        document.addEventListener("pointerdown", function(event) {
+
+            if (!iconPanel.hidden && !iconPanel.contains(event.target) && !event.target.closest("[data-card-icon]")) {
+                closeIconPanel(false);
+            }
+
+        });
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+                closeIconPanel(true);
+            }
+
+        });
+
+        window.addEventListener("resize", function() {
+            closeIconPanel(false);
+        });
+
+
+        createPaletteSwatchStyles();
+
+        buildColourPalette();
+
+        updateColourStyles();
+
+        updateSection();
+
+    </script>
+
+</body>
+</html>
